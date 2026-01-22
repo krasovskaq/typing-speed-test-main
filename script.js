@@ -1,57 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+let request = "./data.json";
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Typing Speed Test</title>
+let test_states = {
+  time: 60,
+  difficulty: "easy",
+  mode: "timed",
+  isRunning: false,
+};
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+// DOM
+const info = document.querySelector(".info__settings");
+const difficulty = document.querySelector(".info__settings-difficulty");
+const mode = document.querySelector(".info__settings-mode");
+const start = document.querySelector(".modal-start");
+const testField = document.querySelector(".test");
 
-  Personal best: <!-- PB --> WPM
+async function loadText() {
+  try {
+    const response = await fetch(request);
+    const data = await response.json();
+    return data;
+  } catch (err) {
+    console.log(err);
+  }
+}
+async function initializeText() {
+  const test_texts = await loadText();
+  console.log(test_texts);
+  const text =
+    test_texts[test_states.difficulty][
+      Math.floor(Math.random() * test_states.difficulty.length + 1)
+    ].text;
+  testField.innerText = text;
+  return text;
+}
 
-  WPM: <!-- WPM -->
-  Accuracy: <!-- Accuracy -->
-  Time: <!-- Time -->
+// activate & deactivate button
 
-  Difficulty:
-  Easy
-  Medium
-  Hard
+function activateButton(button) {
+  button.classList.add(`info__button--selected`);
+}
 
-  Mode:
-  Timed (60s)
-  Passage
+function deactivateButton(value) {
+  const button = document.querySelector(`[data-value=${value}]`);
+  button.classList.remove(`info__button--selected`);
+}
+// set states
+function initializeSettings() {
+  const selectedButton = document.querySelector(
+    `.info__settings-difficulty-button[data-value="easy"]`,
+  );
+  const selectedMode = document.querySelector(
+    `.info__settings-mode-button[data-value="timed"]`,
+  );
+  activateButton(selectedButton);
+  activateButton(selectedMode);
+}
+// get settings and set it to states
+function setState(value, type) {
+  test_states[type] = value;
+}
 
-  <!-- Passage -->
+// set test by settings
 
-  Start Typing Test
-  Or click the text and start typing
+function setText() {
+  const main = document.querySelector(".test");
+  const text = initializeText().then((data) => data);
+  main.innerText = text;
+}
+initializeSettings();
+initializeText();
+// add events and blooping
+info.addEventListener("click", (e) => {
+  let button = e.target;
+  console.log(button);
+  if (button.tagName !== "BUTTON") {
+    return;
+  }
+  const { value, type } = button.dataset;
+  console.log(value, type);
+  deactivateButton(test_states[type]);
+  setState(value, type);
+  activateButton(button);
+  if (type === "difficulty") {
+    setText();
+  }
+});
 
-  <!-- Test Complete Start -->
-
-  Test Complete!
-  Solid run. Keep pushing to beat your high score.
-
-  WPM: <!-- WPM -->
-  Accuracy: <!-- Accuracy -->
-  Characters: <!-- Correct/Incorrect -->
-
-  Go Again
-  
-  <!-- Test Complete End -->
-
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
-</body>
-</html>
+start.addEventListener("click", (e) => {});
+// initialize test
