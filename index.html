@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
 
     <link
       rel="icon"
@@ -81,24 +80,36 @@
           <h2 class="info__statistics-time">Time:</h2>
         </div>
         <div class="info__settings">
-          <h2 class="info__settings-difficulty">Difficulty:</h2>
-          <button class="info__settings-button" data-difficulty="easy">
-            Easy
-          </button>
-          <button class="info__settings-button" data-difficulty="medium">
-            Medium
-          </button>
-          <button class="info__settings-button" data-difficulty="hard">
-            Hard
-          </button>
-
-          <h2 class="info__settings-mode">Mode:</h2>
-          <button class="info__settings-button" data-mode="timed">
-            Timed (60s)
-          </button>
-          <button class="info__settings-button" data-mode="passage">
-            Passage
-          </button>
+          <div class="info__settings-difficulty">
+            <h2 class="info__settings-difficulty-title">Difficulty:</h2>
+            <button
+              class="info__settings-difficulty-button"
+              data-difficulty="easy"
+            >
+              Easy
+            </button>
+            <button
+              class="info__settings-difficulty-button"
+              data-difficulty="medium"
+            >
+              Medium
+            </button>
+            <button
+              class="info__settings-difficulty-button"
+              data-difficulty="hard"
+            >
+              Hard
+            </button>
+          </div>
+          <div class="info__settings-mode">
+            <h2 class="info__settings-title">Mode:</h2>
+            <button class="info__settings-mode-button" data-mode="timed">
+              Timed (60s)
+            </button>
+            <button class="info__settings-mode-button" data-mode="passage">
+              Passage
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -129,5 +140,6 @@
       <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
       Coded by <a href="#">Your Name Here</a>.
     </div>
+    <script src="script.js"></script>
   </body>
 </html>
