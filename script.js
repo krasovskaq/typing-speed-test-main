@@ -6,6 +6,7 @@ let test_states = {
   mode: "timed",
   isRunning: false,
   testText: "",
+  currentIndex: 0,
   texts: {},
 };
 
@@ -16,7 +17,7 @@ const mode = document.querySelector(".info__settings-mode");
 const start = document.querySelector(".modal-start");
 const testField = document.querySelector(".test");
 const timer = document.querySelector(".info__statistics-time");
-const main = document.querySelector(".test");
+
 async function loadText() {
   try {
     const response = await fetch(request);
@@ -75,8 +76,14 @@ function setState(value, type) {
 
 async function setText() {
   const text = initializeText();
-  main.innerText = text;
-  test_states.testText = text.toLowerCase();
+  testField.innerHTML = text
+    .split("")
+    .map((element) => {
+      if (!element.includes(","))
+        return `<span class="test__char">${element}</span>`;
+    })
+    .join("");
+  test_states.testText = text.toLowerCase().split("");
 }
 
 function setTime(value) {
@@ -93,11 +100,26 @@ function startTest() {
   test_states.isRunning = true;
 }
 initApp();
+
 document.addEventListener("keydown", (e) => {
   if (test_states.isRunning === false) return;
 
-  if (test_states.testText[0] === e.key) {
-    //
+  const key = e.key;
+  let currentIndex = test_states.currentIndex;
+
+  if (key === "Backspace") {
+    test_states.currentIndex = Math.max(0, test_states.currentIndex - 1);
+    return;
+  } else if (test_states.testText[currentIndex] === key) {
+    testField.children[currentIndex].classList.add("test__char--text-correct");
+    testField.children[currentIndex].classList.add("test__char--current-text");
+    test_states.currentIndex++;
+    return;
+  } else {
+    testField.children[currentIndex].classList.add("test__char--text-wrong");
+    testField.children[currentIndex].classList.add("test__char--current-text");
+    test_states.currentIndex++;
+    return;
   }
 });
 // add events and bubbling
