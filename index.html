@@ -10,7 +10,7 @@
       sizes="32x32"
       href="./assets/images/favicon-32x32.png"
     />
-
+    <link rel="stylesheet" href="style.css" />
     <title>Frontend Mentor | Typing Speed Test</title>
   </head>
   <body>
@@ -84,29 +84,40 @@
             <h2 class="info__settings-difficulty-title">Difficulty:</h2>
             <button
               class="info__settings-difficulty-button"
-              data-difficulty="easy"
+              data-value="easy"
+              data-type="difficulty"
             >
               Easy
             </button>
             <button
               class="info__settings-difficulty-button"
-              data-difficulty="medium"
+              data-value="medium"
+              data-type="difficulty"
             >
               Medium
             </button>
             <button
               class="info__settings-difficulty-button"
-              data-difficulty="hard"
+              data-value="hard"
+              data-type="difficulty"
             >
               Hard
             </button>
           </div>
           <div class="info__settings-mode">
             <h2 class="info__settings-title">Mode:</h2>
-            <button class="info__settings-mode-button" data-mode="timed">
+            <button
+              class="info__settings-mode-button"
+              data-value="timed"
+              data-type="mode"
+            >
               Timed (60s)
             </button>
-            <button class="info__settings-mode-button" data-mode="passage">
+            <button
+              class="info__settings-mode-button"
+              data-value="passage"
+              data-type="mode"
+            >
               Passage
             </button>
           </div>

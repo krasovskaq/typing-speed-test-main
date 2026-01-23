@@ -5,6 +5,8 @@ let test_states = {
   difficulty: "easy",
   mode: "timed",
   isRunning: false,
+  testText: "",
+  texts: {},
 };
 
 // DOM
@@ -13,7 +15,8 @@ const difficulty = document.querySelector(".info__settings-difficulty");
 const mode = document.querySelector(".info__settings-mode");
 const start = document.querySelector(".modal-start");
 const testField = document.querySelector(".test");
-
+const timer = document.querySelector(".info__statistics-time");
+const main = document.querySelector(".test");
 async function loadText() {
   try {
     const response = await fetch(request);
@@ -23,14 +26,22 @@ async function loadText() {
     console.log(err);
   }
 }
-async function initializeText() {
-  const test_texts = await loadText();
-  console.log(test_texts);
+async function initApp() {
+  const texts = await loadText();
+
+  test_states.texts = texts;
+  initializeSettings();
+  setTime(test_states.mode);
+  setText();
+}
+
+function initializeText() {
   const text =
-    test_texts[test_states.difficulty][
+    test_states.texts[test_states.difficulty][
       Math.floor(Math.random() * test_states.difficulty.length + 1)
     ].text;
   testField.innerText = text;
+
   return text;
 }
 
@@ -62,14 +73,34 @@ function setState(value, type) {
 
 // set test by settings
 
-function setText() {
-  const main = document.querySelector(".test");
-  const text = initializeText().then((data) => data);
+async function setText() {
+  const text = initializeText();
   main.innerText = text;
+  test_states.testText = text.toLowerCase();
 }
-initializeSettings();
-initializeText();
-// add events and blooping
+
+function setTime(value) {
+  test_states.mode = value;
+  if (value === "timed") {
+    timer.innerText = "Time: 60";
+    return;
+  } else if (value === "passage") {
+    timer.innerText = "Time: 0";
+  }
+}
+
+function startTest() {
+  test_states.isRunning = true;
+}
+initApp();
+document.addEventListener("keydown", (e) => {
+  if (test_states.isRunning === false) return;
+
+  if (test_states.testText[0] === e.key) {
+    //
+  }
+});
+// add events and bubbling
 info.addEventListener("click", (e) => {
   let button = e.target;
   console.log(button);
@@ -83,8 +114,12 @@ info.addEventListener("click", (e) => {
   activateButton(button);
   if (type === "difficulty") {
     setText();
+  } else if (type === "mode") {
+    setTime(value);
   }
 });
 
-start.addEventListener("click", (e) => {});
 // initialize test
+start.addEventListener("click", (e) => {
+  startTest();
+});
