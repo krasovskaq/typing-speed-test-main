@@ -1,3 +1,15 @@
 .info__button--selected {
   border: 1px blue solid;
 }
+
+.test__char--text-correct {
+  color: green;
+}
+
+.test__char--text-wrong {
+  color: red;
+}
+
+.test__char--current-text {
+  background-color: grey;
+}

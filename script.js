@@ -98,28 +98,58 @@ function setTime(value) {
 
 function startTest() {
   test_states.isRunning = true;
+  setInitialCursor();
+}
+
+function setInitialCursor() {
+  const chars = testField.children;
+
+  if (test_states.currentIndex === 0) {
+    chars[0].classList.add("test__char--current-text");
+  }
 }
 initApp();
 
+function handleBackspace(chars) {
+  test_states.currentIndex = Math.max(0, test_states.currentIndex - 1);
+  const index = test_states.currentIndex;
+  chars[index].classList.remove("test__char--text-wrong");
+  chars[index].classList.remove("test__char--text-correct");
+}
+
+function handleChar(chars, key) {
+  const index = test_states.currentIndex;
+  if (test_states.testText[index] === key) {
+    chars[index].classList.add("test__char--text-correct");
+  } else {
+    chars[index].classList.add("test__char--text-wrong");
+  }
+  test_states.currentIndex++;
+}
+
+function clearCurrentChar(chars, index) {
+  chars[index].classList.remove("test__char--current-text");
+}
+
 document.addEventListener("keydown", (e) => {
-  if (test_states.isRunning === false) return;
+  if (!test_states.isRunning) return;
 
   const key = e.key;
-  let currentIndex = test_states.currentIndex;
+  const chars = testField.children;
+  let index = test_states.currentIndex;
+
+  clearCurrentChar(chars, index);
 
   if (key === "Backspace") {
-    test_states.currentIndex = Math.max(0, test_states.currentIndex - 1);
-    return;
-  } else if (test_states.testText[currentIndex] === key) {
-    testField.children[currentIndex].classList.add("test__char--text-correct");
-    testField.children[currentIndex].classList.add("test__char--current-text");
-    test_states.currentIndex++;
-    return;
+    handleBackspace(chars);
   } else {
-    testField.children[currentIndex].classList.add("test__char--text-wrong");
-    testField.children[currentIndex].classList.add("test__char--current-text");
-    test_states.currentIndex++;
-    return;
+    handleChar(chars, key);
+  }
+
+  const newIndex = test_states.currentIndex;
+
+  if (chars[newIndex]) {
+    chars[newIndex].classList.add("test__char--current-text");
   }
 });
 // add events and bubbling
@@ -144,4 +174,5 @@ info.addEventListener("click", (e) => {
 // initialize test
 start.addEventListener("click", (e) => {
   startTest();
+  document.activeElement.blur();
 });
