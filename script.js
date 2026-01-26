@@ -1,27 +1,49 @@
 let request = "./data.json";
 
-let test_states = {
-  time: 60,
-  isRunning: false,
-  difficulty: "easy",
-  mode: "timed",
-  currentIndex: 0,
-  testText: [],
-  texts: {},
-  totalTyped: 0,
-  correct: 0,
-  wrong: 0,
-  startTime: 0,
-  endTime: 0,
+// ===== STATE =====
+
+const testStates = {
+  settings: {
+    time: 60,
+    difficulty: "easy",
+    mode: "timed",
+  },
+
+  session: {
+    isRunning: false,
+    currentIndex: 0,
+    startTime: 0,
+    endTime: 0,
+    timerId: null,
+  },
+
+  text: {
+    raw: "",
+    chars: [],
+    textByDifficulty: {},
+  },
+
+  stats: {
+    typed: 0,
+    correct: 0,
+    wrong: 0,
+  },
 };
 
-// DOM
-const info = document.querySelector(".info__settings");
-const difficulty = document.querySelector(".info__settings-difficulty");
-const mode = document.querySelector(".info__settings-mode");
-const start = document.querySelector(".modal-start");
-const testField = document.querySelector(".test");
-const timer = document.querySelector(".info__statistics-time");
+// ===== DOM Elements =====
+
+const DOMElements = {
+  info: document.querySelector(".info__settings"),
+  difficulty: document.querySelector(".info__settings-difficulty"),
+  mode: document.querySelector(".info__settings-mode"),
+  start: document.querySelector(".modal-start"),
+  testField: document.querySelector(".test"),
+  timer: document.querySelector(".info__statistics-time"),
+};
+
+// ===== LOGIC =====
+
+//  INITIALIZE
 
 async function loadText() {
   try {
@@ -32,36 +54,7 @@ async function loadText() {
     console.log(err);
   }
 }
-async function initApp() {
-  const texts = await loadText();
 
-  test_states.texts = texts;
-  initializeSettings();
-  setTime(test_states.mode);
-  setText();
-}
-
-function initializeText() {
-  const text =
-    test_states.texts[test_states.difficulty][
-      Math.floor(Math.random() * test_states.difficulty.length + 1)
-    ].text;
-  testField.innerText = text;
-
-  return text;
-}
-
-// activate & deactivate button
-
-function activateButton(button) {
-  button.classList.add(`info__button--selected`);
-}
-
-function deactivateButton(value) {
-  const button = document.querySelector(`[data-value=${value}]`);
-  button.classList.remove(`info__button--selected`);
-}
-// set states
 function initializeSettings() {
   const selectedButton = document.querySelector(
     `.info__settings-difficulty-button[data-value="easy"]`,
@@ -72,96 +65,133 @@ function initializeSettings() {
   activateButton(selectedButton);
   activateButton(selectedMode);
 }
-// get settings and set it to states
-function setState(value, type) {
-  test_states[type] = value;
+
+async function initApp() {
+  const text = await loadText();
+  testStates.text.textByDifficulty = await loadText();
+
+  initializeSettings();
+  setTime(testStates.settings.mode);
+
+  const testText = setTestText();
+
+  renderText(testText);
 }
 
-// set test by settings
+function pickRandomText() {
+  return testStates.text.textByDifficulty[testStates.settings.difficulty][
+    Math.floor(Math.random() * testStates.settings.difficulty.length + 1)
+  ].text;
+}
 
-async function setText() {
-  const text = initializeText();
-  testField.innerHTML = text
+// STATES
+
+function setState(value, type) {
+  testStates.settings[type] = value;
+}
+
+function setTime(value) {
+  testStates.settings.mode = value;
+}
+
+function setTestText() {
+  const text = pickRandomText();
+  testStates.text.raw = text;
+  testStates.text.chars = testStates.text.raw.toLowerCase().split("");
+}
+
+// DOM
+
+function activateButton(button) {
+  button.classList.add(`info__button--selected`);
+}
+
+function deactivateButton(value) {
+  const button = DOMElements.info.querySelector(`[data-value=${value}]`);
+  button.classList.remove(`info__button--selected`);
+}
+
+function renderText() {
+  return (DOMElements.testField.innerHTML = testStates.text.raw
     .split("")
     .map((element) => {
       if (!element.includes(","))
         return `<span class="test__char">${element}</span>`;
     })
-    .join("");
-  test_states.testText = text.toLowerCase().split("");
+    .join(""));
 }
 
-function setTime(value) {
-  test_states.mode = value;
+function renderTime() {
+  const value = testStates.settings.mode;
   if (value === "timed") {
-    timer.innerText = "Time: 60";
+    DOMElements.timer.innerText = "Time: 60";
     return;
   } else if (value === "passage") {
-    timer.innerText = "Time: 0";
+    DOMElements.timer.innerText = "Time: 0";
   }
 }
+function showResults(wpm, accuracy) {
+  const wpmDisplay = document.querySelector(".info__statistics-wpm");
+  const accuracyDisplay = document.querySelector(".info__statistics-accuracy");
 
-function startTest() {
-  test_states.isRunning = true;
-  setInitialCursor();
+  wpmDisplay.innerText = `WPM: ${wpm}`;
+  accuracyDisplay.innerText = `Accuracy: ${accuracy}`;
 }
 
-function setInitialCursor() {
-  const chars = testField.children;
+// TYPING
 
-  if (test_states.currentIndex === 0) {
-    chars[0].classList.add("test__char--current-text");
-  }
+function clearChar(chars, index, status) {
+  chars[index].classList.remove(`test__char--text-${status}`);
 }
-initApp();
 
+function markChar(chars, index, status) {
+  chars[index].classList.add(`test__char--text-${status}`);
+}
 function handleBackspace(chars) {
-  test_states.currentIndex = Math.max(0, test_states.currentIndex - 1);
-  const index = test_states.currentIndex;
-  if (chars[index].classList.contains("test__char--text-wrong")) {
-    chars[index].classList.remove("test__char--text-wrong");
-    removeWrong();
-  } else if (chars[index].classList.contains("test__char--text-correct")) {
-    chars[index].classList.remove("test__char--text-correct");
-    removeCorrect();
-  }
+  testStates.session.currentIndex = Math.max(
+    0,
+    testStates.session.currentIndex - 1,
+  );
+  const index = testStates.session.currentIndex;
 
+  if (chars[index].classList.contains("test__char--text-wrong")) {
+    clearChar(chars, index, "wrong");
+    testStates.stats.wrong--;
+  } else if (chars[index].classList.contains("test__char--text-correct")) {
+    clearChar(chars, index, "correct");
+    testStates.stats.correct--;
+  }
   countTyped();
 }
 
 function handleChar(chars, key) {
-  const index = test_states.currentIndex;
-  if (test_states.testText[index] === key) {
-    chars[index].classList.add("test__char--text-correct");
-    countRight();
+  const index = testStates.session.currentIndex;
+  const text = testStates.text.chars;
+  if (text[index] === key) {
+    markChar(chars, index, "correct");
+    testStates.stats.correct++;
   } else {
-    chars[index].classList.add("test__char--text-wrong");
-    countWrong();
+    console.log(key);
+    markChar(chars, index, "wrong");
+    testStates.stats.wrong++;
   }
-  test_states.currentIndex++;
-  countTyped();
+  testStates.session.currentIndex++;
+  testStates.stats.typed = testStates.stats.correct + testStates.stats.wrong;
 }
 
 function clearCurrentChar(chars, index) {
   chars[index].classList.remove("test__char--current-text");
 }
 
-function countRight() {
-  test_states.correct++;
-}
-function countWrong() {
-  test_states.wrong++;
-}
-function countTyped() {
-  test_states.totalTyped = test_states.correct + test_states.wrong;
-}
+// COUNTING
+
 function countResults() {
   const currentTime = Date.now();
-  const elapsedTime = currentTime - test_states.startTime;
+  const elapsedTime = currentTime - testStates.session.startTime;
   const timeInMinutes = elapsedTime / 60000;
 
-  const correct = test_states.correct;
-  const typed = test_states.totalTyped;
+  const correct = testStates.stats.correct;
+  const typed = testStates.stats.typed;
 
   const accuracy = countAccuracy(correct, typed) ?? 0;
 
@@ -179,61 +209,72 @@ function countAccuracy(correct, typed) {
   return Math.round((correct / typed) * 100);
 }
 
-function removeCorrect() {
-  test_states.correct--;
+function updateResults() {
+  const { wpm, accuracy } = countResults();
+  showResults(wpm, accuracy);
 }
-
-function removeWrong() {
-  test_states.wrong--;
-}
-
-function showResults(wpm, accuracy) {
-  const wpmDisplay = document.querySelector(".info__statistics-wpm");
-  const accuracyDisplay = document.querySelector(".info__statistics-accuracy");
-
-  wpmDisplay.innerText = `WPM: ${wpm}`;
-  accuracyDisplay.innerText = `Accuracy: ${accuracy}`;
-}
+// TIMER
 
 function startTimer() {
-  test_states.startTime = Date.now();
+  testStates.session.startTime = Date.now();
 
-  if (test_states.mode === "timed") {
-    let time = 60;
-    setInterval(() => {
+  if (testStates.settings.mode === "timed") {
+    testStates.session.timerId = startCountDown(60);
+  } else if (testStates.settings.mode === "passage") {
+    testStates.session.timerId = startCountUp(0);
+  }
+
+  function startCountDown(startTime) {
+    let time = startTime;
+    return setInterval(() => {
       time--;
-      document.querySelector(".info__statistics-time").innerText =
-        `Time: ${time}`;
-      const { wpm, accuracy } = countResults();
-      showResults(wpm, accuracy);
+      updateResults();
+      DOMElements.timer.innerText = `Time: ${time}`;
     }, 1000);
-  } else if (test_states.mode === "passage") {
-    let time = 0;
-    setInterval(() => {
+  }
+
+  function startCountUp(startTime) {
+    let time = startTime;
+    return setInterval(() => {
       time++;
-      document.querySelector(".info__statistics-time").innerText =
-        `Time: ${time}`;
+      updateResults();
+      DOMElements.timer.innerText = `Time: ${time}`;
     }, 1000);
   }
 }
-
-function Timer() {
-  let time = 60;
-  time--;
-  console.log(1);
-  document.querySelector(".info__statistics-time").innerText = `Time: ${time}`;
-}
-function finishTimer() {
-  test_states.isRunning = false;
-  test_states.finishTimer = Date.now();
+function stopTimer() {
+  clearInterval(testStates.session.timerId);
+  testStates.session.timerId = null;
+  testStates.session.isRunning = false;
+  testStates.session.finishTimer = Date.now();
 }
 
-document.addEventListener("keydown", (e) => {
-  if (!test_states.isRunning) return;
+// START TEST
+
+function startTest() {
+  testStates.session.isRunning = true;
+  startTimer();
+  setInitialCursor();
+}
+
+function setInitialCursor() {
+  const chars = DOMElements.testField.children;
+
+  if (testStates.session.currentIndex === 0) {
+    chars[0].classList.add("test__char--current-text");
+  }
+}
+
+// ===== EVENTS =====
+
+// EVENTS FUNCTIONS
+
+function handleKeyPress(e) {
+  if (!testStates.session.isRunning) return;
 
   const key = e.key;
-  const chars = testField.children;
-  let index = test_states.currentIndex;
+  const chars = DOMElements.testField.children;
+  let index = testStates.session.currentIndex;
 
   clearCurrentChar(chars, index);
 
@@ -243,34 +284,39 @@ document.addEventListener("keydown", (e) => {
     handleChar(chars, key);
   }
 
-  const newIndex = test_states.currentIndex;
+  const newIndex = testStates.session.currentIndex;
 
   if (chars[newIndex]) {
     chars[newIndex].classList.add("test__char--current-text");
   }
-});
-// add events and bubbling
-info.addEventListener("click", (e) => {
+}
+
+function handleSettingsClick(e) {
   let button = e.target;
-  console.log(button);
   if (button.tagName !== "BUTTON") {
     return;
   }
-  const { value, type } = button.dataset;
-  console.log(value, type);
-  deactivateButton(test_states[type]);
+  const { type, value } = button.dataset;
+  deactivateButton(testStates.settings[type]);
   setState(value, type);
   activateButton(button);
   if (type === "difficulty") {
-    setText();
+    setTestText();
+    renderText();
   } else if (type === "mode") {
     setTime(value);
+    renderTime();
   }
-});
+}
+// ADD EVENT
 
-// initialize test
-start.addEventListener("click", (e) => {
+document.addEventListener("keydown", handleKeyPress);
+
+DOMElements.info.addEventListener("click", handleSettingsClick);
+
+DOMElements.start.addEventListener("click", (e) => {
   startTest();
-  startTimer();
   document.activeElement.blur();
 });
+
+initApp();
