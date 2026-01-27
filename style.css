@@ -13,3 +13,19 @@
 .test__char--current-text {
   background-color: grey;
 }
+
+.modal-start {
+  display: block;
+}
+
+.modal-start--disabled {
+  display: none;
+}
+
+.modal-complete {
+  display: block;
+}
+
+.modal-complete--disabled {
+  display: none;
+}

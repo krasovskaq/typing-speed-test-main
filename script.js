@@ -28,8 +28,37 @@ const testStates = {
     correct: 0,
     wrong: 0,
   },
+
+  states: {
+    isFirstGame: true,
+    isNewScore: false,
+    highScore: 0,
+  },
 };
 
+const modalCompleteStates = {
+  firstTest: {
+    icon: "icon-completed",
+    header: "Baseline Established!",
+    paragraph:
+      "You've set the bar. Now the real channel begins—time to beat it!",
+    button: "Beat This Score",
+  },
+
+  normal: {
+    icon: "icon-completed",
+    header: "Test Complete!",
+    paragraph: "Solid run. Keep pushing to beat your high score.",
+    button: "Beat This Score",
+  },
+
+  newScore: {
+    icon: "icon-new-pb",
+    header: "High Score Smashed!",
+    paragraph: "You're getting faster. That was incredible typing.",
+    button: "Beat This Score",
+  },
+};
 // ===== DOM Elements =====
 
 const DOMElements = {
@@ -39,6 +68,20 @@ const DOMElements = {
   start: document.querySelector(".modal-start"),
   testField: document.querySelector(".test"),
   timer: document.querySelector(".info__statistics-time"),
+  modalStart: document.querySelector(".modal-start"),
+  modalComplete: document.querySelector(".modal-complete"),
+  modalCompleteIcon: document.querySelector(".modal-complete__logo-icon"),
+  modalCompleteTitle: document.querySelector(".modal-complete__title"),
+  modalCompleteParagraph: document.querySelector(".modal-complete__paragraph"),
+  modalCompleteWpm: document.querySelector("[data-value='wpm-result'"),
+  modalCompleteAccuracy: document.querySelector(
+    "[data-value='accuracy-result'",
+  ),
+  modalCompleteCharacters: document.querySelector(
+    "[data-value='characters-result'",
+  ),
+  modalCompleteButton: document.querySelector(".modal-complete__button"),
+  personalBest: document.querySelector(".personal-best__scores"),
 };
 
 // ===== LOGIC =====
@@ -73,8 +116,10 @@ async function initApp() {
   initializeSettings();
   setTime(testStates.settings.mode);
 
-  const testText = setTestText();
+  const score = loadHighScore();
+  showHighScore(score);
 
+  const testText = setTestText();
   renderText(testText);
 }
 
@@ -138,6 +183,9 @@ function showResults(wpm, accuracy) {
   accuracyDisplay.innerText = `Accuracy: ${accuracy}`;
 }
 
+function showHighScore(score) {
+  DOMElements.personalBest.innerText = `Personal best:${score} WPM`;
+}
 // TYPING
 
 function clearChar(chars, index, status) {
@@ -161,7 +209,7 @@ function handleBackspace(chars) {
     clearChar(chars, index, "correct");
     testStates.stats.correct--;
   }
-  countTyped();
+  testStates.states.typed = testStates.stats.correct + testStates.states.wrong;
 }
 
 function handleChar(chars, key) {
@@ -186,7 +234,9 @@ function clearCurrentChar(chars, index) {
 // COUNTING
 
 function countResults() {
-  const currentTime = Date.now();
+  const currentTime = testStates.session.isRunning
+    ? Date.now()
+    : testStates.session.endTime;
   const elapsedTime = currentTime - testStates.session.startTime;
   const timeInMinutes = elapsedTime / 60000;
 
@@ -219,7 +269,7 @@ function startTimer() {
   testStates.session.startTime = Date.now();
 
   if (testStates.settings.mode === "timed") {
-    testStates.session.timerId = startCountDown(60);
+    testStates.session.timerId = startCountDown(10);
   } else if (testStates.settings.mode === "passage") {
     testStates.session.timerId = startCountUp(0);
   }
@@ -230,6 +280,9 @@ function startTimer() {
       time--;
       updateResults();
       DOMElements.timer.innerText = `Time: ${time}`;
+      if (time <= 0) {
+        finishTest();
+      }
     }, 1000);
   }
 
@@ -239,6 +292,9 @@ function startTimer() {
       time++;
       updateResults();
       DOMElements.timer.innerText = `Time: ${time}`;
+      if (testStates.stats.typed === testStates.text.chars.length) {
+        finishTest();
+      }
     }, 1000);
   }
 }
@@ -249,10 +305,11 @@ function stopTimer() {
   testStates.session.finishTimer = Date.now();
 }
 
-// START TEST
+// TEST
 
 function startTest() {
   testStates.session.isRunning = true;
+  hideStartModal();
   startTimer();
   setInitialCursor();
 }
@@ -265,6 +322,98 @@ function setInitialCursor() {
   }
 }
 
+function finishTest() {
+  testStates.session.isRunning = false;
+  testStates.session.endTime = Date.now();
+  clearInterval(testStates.session.timerId);
+  const { wpm, accuracy } = countResults();
+  console.log(wpm);
+  checkAndSaveHighScore(wpm);
+  showResultModal(wpm, accuracy);
+
+  //  RESTART
+}
+
+// START MODAL
+
+function hideStartModal() {
+  DOMElements.modalStart.classList.add("modal-start--disabled");
+}
+// RESULT MODAL
+function showResultModal(wpm, accuracy) {
+  DOMElements.modalComplete.classList.remove("modal-complete--disabled");
+
+  if (testStates.states.isNewScore === true) {
+    showNewScore();
+    showHighScore(testStates.states.highScore);
+    return;
+  }
+  if (testStates.states.isFirstGame) {
+    showFirstGame();
+    testStates.states.isFirstGame = false; // save in storage
+  } else {
+    showNormalGame();
+  }
+
+  DOMElements.modalCompleteWpm.innerText = `WPM: ${wpm}`;
+  DOMElements.modalCompleteAccuracy.innerText = `Accuracy: ${accuracy}%`;
+  DOMElements.modalCompleteCharacters.innerText = `Characters ${testStates.stats.correct}/${testStates.stats.wrong}`;
+}
+
+function showFirstGame() {
+  DOMElements.modalCompleteIcon.setAttribute(
+    "src",
+    `assets/images/${modalCompleteStates.firstTest.icon}.svg`,
+  );
+  DOMElements.modalCompleteTitle.innerText =
+    modalCompleteStates.firstTest.header;
+  DOMElements.modalCompleteParagraph.innerText =
+    modalCompleteStates.firstTest.paragraph;
+  DOMElements.modalCompleteButton.innerText =
+    modalCompleteStates.firstTest.button;
+}
+
+function showNormalGame() {
+  DOMElements.modalCompleteIcon.setAttribute(
+    "src",
+    `assets/images/${modalCompleteStates.normal.icon}.svg`,
+  );
+  DOMElements.modalCompleteTitle.innerText = modalCompleteStates.normal.header;
+  DOMElements.modalCompleteParagraph.innerText =
+    modalCompleteStates.normal.paragraph;
+  DOMElements.modalCompleteButton.innerText = modalCompleteStates.normal.button;
+}
+
+function showNewScore() {
+  DOMElements.modalCompleteIcon.setAttribute(
+    "src",
+    `assets/images/${modalCompleteStates.newScore.icon}.svg`,
+  );
+  DOMElements.modalCompleteTitle.innerText =
+    modalCompleteStates.newScore.header;
+  DOMElements.modalCompleteParagraph.innerText =
+    modalCompleteStates.newScore.paragraph;
+  DOMElements.modalCompleteButton.innerText =
+    modalCompleteStates.newScore.button;
+}
+// LOCAL STORAGE
+function checkAndSaveHighScore(score) {
+  if (score <= testStates.states.highScore) return;
+
+  testStates.states.highScore = score;
+  testStates.states.isNewScore = true;
+
+  saveHighScore(score);
+}
+function saveHighScore(score) {
+  localStorage.setItem("highScore", JSON.stringify(score));
+}
+
+function loadHighScore() {
+  const data = localStorage.getItem("highScore");
+
+  return (testStates.states.highScore = JSON.parse(data) ?? 0);
+}
 // ===== EVENTS =====
 
 // EVENTS FUNCTIONS
