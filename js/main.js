@@ -1,0 +1,116 @@
+import { testStates, setState, setTime, setTestText } from "./state.js";
+import {
+  DOMElements,
+  activateButton,
+  deactivateButton,
+  renderText,
+  renderTime,
+  showHighScore,
+} from "./dom.js";
+
+import { handleBackspace, handleChar, clearCurrentChar } from "./typingText.js";
+
+import { startTest, finishTest } from "./test.js";
+
+import { loadHighScore } from "./localStorage.js";
+
+let request = "./data.json";
+
+//  INITIALIZE
+
+async function loadText() {
+  try {
+    const response = await fetch(request);
+    const data = await response.json();
+    return data;
+  } catch (err) {
+    console.log(err);
+  }
+}
+
+function initializeSettings() {
+  const selectedButton = document.querySelector(
+    `.info__settings-difficulty-button[data-value="easy"]`,
+  );
+  const selectedMode = document.querySelector(
+    `.info__settings-mode-button[data-value="timed"]`,
+  );
+  activateButton(selectedButton);
+  activateButton(selectedMode);
+}
+
+export function pickRandomText() {
+  return testStates.text.textByDifficulty[testStates.settings.difficulty][
+    Math.floor(Math.random() * testStates.settings.difficulty.length + 1)
+  ].text;
+}
+
+async function initApp() {
+  const text = await loadText();
+  testStates.text.textByDifficulty = await loadText();
+
+  initializeSettings();
+  setTime(testStates.settings.mode);
+
+  const score = loadHighScore();
+  showHighScore(score);
+
+  const testText = setTestText();
+  renderText(testText);
+}
+
+// ===== EVENTS =====
+
+// EVENTS FUNCTIONS
+
+function handleKeyPress(e) {
+  if (!testStates.session.isRunning) return;
+
+  const key = e.key;
+  const chars = DOMElements.testField.children;
+  let index = testStates.session.currentIndex;
+
+  clearCurrentChar(chars, index);
+
+  if (key === "Backspace") {
+    handleBackspace(chars);
+  } else {
+    handleChar(chars, key);
+  }
+
+  const newIndex = testStates.session.currentIndex;
+
+  if (chars[newIndex]) {
+    chars[newIndex].classList.add("test__char--current-text");
+  }
+}
+
+function handleSettingsClick(e) {
+  let button = e.target;
+  if (button.tagName !== "BUTTON") {
+    return;
+  }
+  const { type, value } = button.dataset;
+  deactivateButton(testStates.settings[type]);
+  setState(value, type);
+  activateButton(button);
+  if (type === "difficulty") {
+    setTestText();
+    renderText();
+  } else if (type === "mode") {
+    setTime(value);
+    renderTime();
+  }
+}
+// ADD EVENT
+
+document.addEventListener("keydown", handleKeyPress);
+
+DOMElements.info.addEventListener("click", handleSettingsClick);
+
+DOMElements.start.addEventListener("click", (e) => {
+  startTest();
+  document.activeElement.blur();
+});
+
+initApp();
