@@ -27,7 +27,6 @@ export const testStates = {
   },
 
   states: {
-    isFirstGame: true,
     isNewScore: false,
     highScore: 0,
   },

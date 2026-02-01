@@ -33,9 +33,8 @@ export function showResultModal(wpm, accuracy) {
     showHighScore(testStates.states.highScore);
     return;
   }
-  if (testStates.states.isFirstGame) {
-    showFirstGame();
-    testStates.states.isFirstGame = false; // save in storage
+  if (testStates.states.highScore === 0) {
+    showFirstGame(); // save in storage
   } else {
     showNormalGame();
   }
