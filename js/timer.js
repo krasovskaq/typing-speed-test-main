@@ -4,7 +4,7 @@ import { DOMElements } from "./dom.js";
 import { finishTest } from "./test.js";
 export function startTimer() {
   testStates.session.startTime = Date.now();
-
+  testStates.session.finishTimer = 0;
   if (testStates.settings.mode === "timed") {
     testStates.session.timerId = startCountDown(10);
   } else if (testStates.settings.mode === "passage") {
@@ -40,4 +40,5 @@ export function stopTimer() {
   testStates.session.timerId = null;
   testStates.session.isRunning = false;
   testStates.session.finishTimer = Date.now();
+  testStates.session.currentIndex = 0;
 }

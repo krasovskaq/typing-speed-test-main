@@ -21,6 +21,7 @@ export const DOMElements = {
   ),
   modalCompleteButton: document.querySelector(".modal-complete__button"),
   personalBest: document.querySelector(".personal-best__scores"),
+  restartButtons: document.querySelectorAll(".restart-button"),
 };
 
 export function activateButton(button) {
@@ -50,6 +51,14 @@ export function renderTime() {
   } else if (value === "passage") {
     DOMElements.timer.innerText = "Time: 0";
   }
+}
+
+export function clearResults() {
+  const wpmDisplay = document.querySelector(".info__statistics-wpm");
+  const accuracyDisplay = document.querySelector(".info__statistics-accuracy");
+
+  wpmDisplay.innerText = `WPM: 0`;
+  accuracyDisplay.innerText = `Accuracy: 100`;
 }
 export function showResults(wpm, accuracy) {
   const wpmDisplay = document.querySelector(".info__statistics-wpm");

@@ -1,10 +1,11 @@
-import { testStates } from "./state.js";
-import { startTimer } from "./timer.js";
-import { hideStartModal } from "./startModal.js";
-import { DOMElements } from "./dom.js";
+import { testStates, clearStats } from "./state.js";
+import { startTimer, stopTimer } from "./timer.js";
+import { showStartModal, hideStartModal } from "./startModal.js";
+import { DOMElements, renderTime, clearResults } from "./dom.js";
 import { countResults } from "./countResults.js";
-import { showResultModal } from "./resultModal.js";
+import { showResultModal, hideResultModal } from "./resultModal.js";
 import { checkAndSaveHighScore } from "./localStorage.js";
+import { setInitialCursor, clearChars } from "./typingText.js";
 export function startTest() {
   testStates.session.isRunning = true;
   hideStartModal();
@@ -12,22 +13,30 @@ export function startTest() {
   setInitialCursor();
 }
 
-function setInitialCursor() {
-  const chars = DOMElements.testField.children;
-
-  if (testStates.session.currentIndex === 0) {
-    chars[0].classList.add("test__char--current-text");
-  }
-}
-
 export function finishTest() {
-  testStates.session.isRunning = false;
-  testStates.session.endTime = Date.now();
-  clearInterval(testStates.session.timerId);
+  stopTimer();
+
   const { wpm, accuracy } = countResults();
-  console.log(wpm);
+
   checkAndSaveHighScore(wpm);
   showResultModal(wpm, accuracy);
+}
 
-  //  RESTART
+export function restartTest() {
+  alert("hello!");
+  if (
+    !DOMElements.modalComplete.classList.contains("modal-complete--disabled")
+  ) {
+    hideResultModal();
+  }
+
+  stopTimer();
+
+  clearStats();
+  clearResults();
+
+  clearChars();
+
+  renderTime();
+  showStartModal();
 }

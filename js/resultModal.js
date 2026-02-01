@@ -80,3 +80,7 @@ function showNewScore() {
   DOMElements.modalCompleteButton.innerText =
     modalCompleteStates.newScore.button;
 }
+
+export function hideResultModal() {
+  DOMElements.modalComplete.classList.add("modal-complete--disabled");
+}

@@ -45,3 +45,9 @@ export function setTestText() {
   testStates.text.raw = text;
   testStates.text.chars = testStates.text.raw.toLowerCase().split("");
 }
+
+export function clearStats() {
+  testStates.stats.typed = 0;
+  testStates.stats.correct = 0;
+  testStates.stats.wrong = 0;
+}

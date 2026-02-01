@@ -10,7 +10,7 @@ import {
 
 import { handleBackspace, handleChar, clearCurrentChar } from "./typingText.js";
 
-import { startTest, finishTest } from "./test.js";
+import { startTest, restartTest } from "./test.js";
 
 import { loadHighScore } from "./localStorage.js";
 
@@ -102,6 +102,7 @@ function handleSettingsClick(e) {
     renderTime();
   }
 }
+
 // ADD EVENT
 
 document.addEventListener("keydown", handleKeyPress);
@@ -113,4 +114,7 @@ DOMElements.start.addEventListener("click", (e) => {
   document.activeElement.blur();
 });
 
+DOMElements.restartButtons.forEach((button) =>
+  button.addEventListener("click", () => restartTest()),
+);
 initApp();

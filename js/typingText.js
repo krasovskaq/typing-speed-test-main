@@ -1,9 +1,10 @@
 import { testStates } from "./state.js";
+import { DOMElements } from "./dom.js";
 export function clearChar(chars, index, status) {
   chars[index].classList.remove(`test__char--text-${status}`);
 }
 
-export function markChar(chars, index, status) {
+function markChar(chars, index, status) {
   chars[index].classList.add(`test__char--text-${status}`);
 }
 export function handleBackspace(chars) {
@@ -30,7 +31,6 @@ export function handleChar(chars, key) {
     markChar(chars, index, "correct");
     testStates.stats.correct++;
   } else {
-    console.log(key);
     markChar(chars, index, "wrong");
     testStates.stats.wrong++;
   }
@@ -40,4 +40,22 @@ export function handleChar(chars, key) {
 
 export function clearCurrentChar(chars, index) {
   chars[index].classList.remove("test__char--current-text");
+}
+
+export function setInitialCursor() {
+  const chars = DOMElements.testField.children;
+
+  if (testStates.session.currentIndex === 0) {
+    chars[0].classList.add("test__char--current-text");
+  }
+}
+
+export function clearChars() {
+  DOMElements.testField.querySelectorAll(".test__char").forEach((children) => {
+    console.log(children);
+    children.classList.remove("test__char--current-text");
+    children.classList.remove("test__char--text-wrong");
+    children.classList.remove("test__char--text-correct");
+    console.log(children);
+  });
 }
