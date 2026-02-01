@@ -5,7 +5,7 @@ export const DOMElements = {
   difficulty: document.querySelector(".info__settings-difficulty"),
   mode: document.querySelector(".info__settings-mode"),
   start: document.querySelector(".modal-start"),
-  testField: document.querySelector(".test"),
+  testField: document.querySelector(".test__field"),
   timer: document.querySelector(".info__statistics-time"),
   modalStart: document.querySelector(".modal-start"),
   modalComplete: document.querySelector(".modal-complete"),
