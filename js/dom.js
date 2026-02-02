@@ -2,6 +2,7 @@ import { testStates } from "./state.js";
 
 export const DOMElements = {
   info: document.querySelector(".info__settings"),
+  selects: document.querySelectorAll(".info__settings-select--mobile"),
   difficulty: document.querySelector(".info__settings-difficulty"),
   mode: document.querySelector(".info__settings-mode"),
   start: document.querySelector(".modal-start"),

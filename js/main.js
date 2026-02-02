@@ -103,6 +103,20 @@ function handleSettingsClick(e) {
   }
 }
 
+function handleSettingsChange(e) {
+  let select = e.target;
+  let selectedValue = e.target.value;
+  console.log(e.target.value);
+  if (e.target.getAttribute("name") === "difficulty") {
+    setState(selectedValue, "difficulty");
+    setTestText();
+    renderText();
+  } else if (e.target.getAttribute("name") === "mode") {
+    setState(selectedValue, "mode");
+    setTime(selectedValue);
+    renderTime();
+  }
+}
 // ADD EVENT
 
 document.addEventListener("keydown", handleKeyPress);
@@ -117,4 +131,9 @@ DOMElements.start.addEventListener("click", (e) => {
 DOMElements.restartButtons.forEach((button) =>
   button.addEventListener("click", () => restartTest()),
 );
+
+DOMElements.selects.forEach((element) =>
+  element.addEventListener("change", (e) => handleSettingsChange(e)),
+);
+
 initApp();
