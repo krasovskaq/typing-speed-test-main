@@ -55,6 +55,17 @@ export function renderTime() {
   }
 }
 
+export function renderHighScore() {
+  if (window.innerWidth <= 500) {
+    DOMElements.personalBest.innerHTML = `<h3 class="personal-best__scores">
+                <span class="personal-best__scores-item">Best:</span> ${testStates.states.highScore} WPM
+              </h3>`;
+  } else {
+    DOMElements.personalBest.innerHTML = `<h3 class="personal-best__scores">
+                <span class="personal-best__scores-item">Personal Best:</span> ${testStates.states.highScore} WPM
+              </h3>`;
+  }
+}
 export function clearResults() {
   const wpmDisplay = document.querySelector(".info__statistics-wpm");
   const accuracyDisplay = document.querySelector(".info__statistics-accuracy");

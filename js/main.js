@@ -3,6 +3,7 @@ import {
   DOMElements,
   activateButton,
   deactivateButton,
+  renderHighScore,
   renderText,
   renderTime,
   showHighScore,
@@ -57,7 +58,7 @@ async function initApp() {
 
   const testText = setTestText();
   renderText(testText);
-  handleResize();
+  renderHighScore();
 }
 
 // ===== EVENTS =====
@@ -119,18 +120,8 @@ function handleSettingsChange(e) {
   }
 }
 
-function handleResize() {
-  if (window.innerWidth <= 500) {
-    DOMElements.personalBest.innerHTML = `<h3 class="personal-best__scores">
-              <span class="personal-best__scores-item">Best:</span> WPM
-            </h3>`;
-  } else {
-    DOMElements.personalBest.innerText = `<h3 class="personal-best__scores">
-              <span class="personal-best__scores-item">Personal Best:</span> WPM
-            </h3>`;
-  }
-  //  to init/ render fun
-}
+//  to init/ render fun
+
 document.addEventListener("keydown", handleKeyPress);
 
 DOMElements.info.addEventListener("click", handleSettingsClick);
@@ -148,5 +139,5 @@ DOMElements.selects.forEach((element) =>
   element.addEventListener("change", (e) => handleSettingsChange(e)),
 );
 
-window.addEventListener("resize", () => handleResize());
+window.addEventListener("resize", () => renderHighScore());
 initApp();

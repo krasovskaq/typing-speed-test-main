@@ -16,7 +16,7 @@
 
   --neutral-900: hsl(0, 0%, 7%);
   --neutral--800: hsl(0, 0%, 15%);
-  --neural-500: hsl(240, 3%, 46%);
+  --neutral-500: hsl(240, 3%, 46%);
   --neutral-400: hsl(240, 1%, 59%);
   --neutral-0: hsl(0, 0%, 100%);
 
@@ -71,6 +71,16 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+
+}
+
+img {
+  border: none;
+  /* Убираем рамку */
+  outline: none;
+  /* Убираем обводку */
+
 }
 
 .header__logo-icon {
@@ -82,9 +92,9 @@ body {
   background-repeat: no-repeat;
   background-position: center;
 
+  width: 30px;
+  height: 30px;
 
-  width: 35px;
-  height: 35px;
 
 
 }
@@ -105,8 +115,8 @@ body {
   background-repeat: no-repeat;
   background-position: center;
 
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
 
 }
 
@@ -117,21 +127,56 @@ body {
 }
 
 .personal-best__scores-item {
-  color: var(--neural-400);
+  color: var(--neutral-400);
 }
 
 .info__statistics {
   display: flex;
-  justify-content: space-around
+  margin: 2rem 0 1rem 0;
+
+
 }
 
 [class^='info__statistics-'] {
+
   display: flex;
   flex-direction: column;
-  font-size: 1rem;
-  color: var(--neural-500);
-  font-weight: var(--light);
+
+
   align-items: center;
+  gap: 5px;
+
+  font-size: 1rem;
+  color: var(--neutral-400);
+  font-weight: var(--light);
+
+  width: 100%;
+  border-right: .1px var(--neutral-500) solid;
+}
+
+.info__statistics-wpm {
+  padding-right: 1rem;
+}
+
+.info__statistics-accuracy {
+  padding: 0 1.5rem;
+}
+
+.info__statistics-time {
+  padding-left: 1rem;
+}
+
+[class^='info__statistics-']:last-child {
+  border: none;
+
+}
+
+.info__statistics-span {
+
+  color: var(--neutral-0);
+  font-size: 1.5rem;
+  font-weight: var(--bold);
+
 }
 
 
@@ -155,7 +200,7 @@ body {
   text-align: center;
 
   border-radius: 8px;
-  width: 160px;
+  width: 100%;
   padding: 5px 0;
 
   appearance: none;
@@ -165,18 +210,7 @@ body {
   background-size: 10px;
 }
 
-.info__statistics-span {
 
-  color: var(--neutral-0);
-  font-size: 1.5rem;
-  font-weight: var(--bold);
-}
-
-.info__statistics-divider {
-  background-color: var(--neutral-400);
-  height: 25px;
-  width: .5px;
-}
 
 .info__statistics-divider-horizontal {
   background-color: var(--neutral-400);
