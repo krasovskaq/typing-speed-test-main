@@ -48,37 +48,46 @@ export function renderText() {
 export function renderTime() {
   const value = testStates.settings.mode;
   if (value === "timed") {
-    DOMElements.timer.innerText = "Time: 60";
+    DOMElements.timer.innerHTML = `Time: <span class="info__statistics-span">0:60</span>`;
     return;
   } else if (value === "passage") {
-    DOMElements.timer.innerText = "Time: 0";
+    DOMElements.timer.innerHTML = `Time: <span class="info__statistics-span">0:00</span>
+    `;
   }
 }
 
+export function renderTimer(time) {
+  let minutes = 0;
+  let seconds = 0;
+  if (time <= 60) {
+    minutes = 0;
+    seconds = time.toString().padStart(2, "0");
+  } else {
+    minutes = Math.floor(time / 60);
+    seconds = (time % 60).toString().padStart(2, "0");
+  }
+  DOMElements.timer.innerHTML = `Time: <span class="info__statistics-span">${minutes}:${seconds}</span>`;
+}
 export function renderHighScore() {
   if (window.innerWidth <= 500) {
-    DOMElements.personalBest.innerHTML = `<h3 class="personal-best__scores">
-                <span class="personal-best__scores-item">Best:</span> ${testStates.states.highScore} WPM
-              </h3>`;
+    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Best:</span> ${testStates.states.highScore} WPM`;
   } else {
-    DOMElements.personalBest.innerHTML = `<h3 class="personal-best__scores">
-                <span class="personal-best__scores-item">Personal Best:</span> ${testStates.states.highScore} WPM
-              </h3>`;
+    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Personal Best:</span> ${testStates.states.highScore} WPM`;
   }
 }
 export function clearResults() {
   const wpmDisplay = document.querySelector(".info__statistics-wpm");
   const accuracyDisplay = document.querySelector(".info__statistics-accuracy");
 
-  wpmDisplay.innerText = `WPM: 0`;
-  accuracyDisplay.innerText = `Accuracy: 100`;
+  wpmDisplay.innerHTML = `WPM: <span class="info__statistics-span">0</span>`;
+  accuracyDisplay.innerHTML = `Accuracy: <span class="info__statistics-span">100%</span>`;
 }
 export function showResults(wpm, accuracy) {
   const wpmDisplay = document.querySelector(".info__statistics-wpm");
   const accuracyDisplay = document.querySelector(".info__statistics-accuracy");
 
-  wpmDisplay.innerText = `WPM: ${wpm}`;
-  accuracyDisplay.innerText = `Accuracy: ${accuracy}`;
+  wpmDisplay.innerHTML = `WPM:  <span class="info__statistics-span">${wpm}</span>`;
+  accuracyDisplay.innerHTML = `Accuracy: <span class="info__statistics-span">${accuracy}</span>`;
 }
 
 export function showHighScore(score) {

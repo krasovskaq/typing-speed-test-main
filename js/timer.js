@@ -1,6 +1,6 @@
 import { testStates } from "./state.js";
 import { updateResults } from "./countResults.js";
-import { DOMElements } from "./dom.js";
+import { DOMElements, renderTimer } from "./dom.js";
 import { finishTest } from "./test.js";
 export function startTimer() {
   testStates.session.startTime = Date.now();
@@ -16,7 +16,7 @@ export function startTimer() {
     return setInterval(() => {
       time--;
       updateResults();
-      DOMElements.timer.innerText = `Time: ${time}`;
+      renderTimer(time);
       if (time <= 0) {
         finishTest();
       }
@@ -28,7 +28,7 @@ export function startTimer() {
     return setInterval(() => {
       time++;
       updateResults();
-      DOMElements.timer.innerText = `Time: ${time}`;
+      renderTimer(time);
       if (testStates.stats.typed === testStates.text.chars.length) {
         finishTest();
       }

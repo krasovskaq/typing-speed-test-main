@@ -200,16 +200,26 @@ img {
 
   border-radius: 8px;
   width: 100%;
-  padding: 5px 0;
+  padding: 5px 15px 5px 0;
 
   appearance: none;
+
+}
+
+.info__settings-select--mobile:not([multiple]):first-child {
   background: url('assets/images/icon-down-arrow.svg');
   background-repeat: no-repeat;
-  background-position: right;
+  background-position: 65%;
   background-size: 10px;
 }
 
+.info__settings-select--mobile:not([multiple]):last-child {
+  background: url('assets/images/icon-down-arrow.svg');
+  background-repeat: no-repeat;
+  background-position: 90%;
 
+  background-size: 10px;
+}
 
 .info__statistics-divider-horizontal {
   background-color: var(--neutral-400);
@@ -263,7 +273,6 @@ img {
   position: absolute;
 
   top: 40%;
-  height: 100%;
   width: 100%;
   z-index: 2;
 }
@@ -274,6 +283,7 @@ img {
   font-size: 1.2rem;
 
 
+  overflow: hidden;
   margin-bottom: 10px;
   border: none;
   border-radius: 10px;
@@ -281,6 +291,7 @@ img {
 
   color: var(--neural-0);
   background-color: var(--blue-600);
+
 
 }
 
