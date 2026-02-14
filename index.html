@@ -30,7 +30,7 @@
       <div class="info">
         <div class="info__statistics">
           <h2 class="info__statistics-wpm">
-            WPM: <span class="info__statistics-span">40</span>
+            WPM: <span class="info__statistics-span">0</span>
           </h2>
 
           <h2 class="info__statistics-accuracy">
@@ -43,15 +43,80 @@
         </div>
 
         <div class="info__settings--mobile">
-          <select name="difficulty" class="info__settings-select--mobile">
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-          <select name="mode" class="info__settings-select--mobile">
-            <option value="timed">Timed (60s)</option>
-            <option value="passage">Passage</option>
-          </select>
+          <div class="info__settings-difficulty-select">
+            <div name="difficulty" class="info__settings-select--mobile">
+              Easy
+              <img
+                src="assets/images/icon-down-arrow.svg"
+                alt="down-arrow-icon"
+              />
+            </div>
+            <div class="info__settings-select-options">
+              <div class="info__settings-select-option-list">
+                <input
+                  name="difficulty"
+                  type="radio"
+                  id="easy"
+                  class="info__settings-select-input"
+                  value="easy"
+                  checked
+                />
+                <label for="easy">Easy</label>
+              </div>
+
+              <div class="info__settings-select-option-list">
+                <input
+                  name="difficulty"
+                  type="radio"
+                  id="medium"
+                  class="info__settings-select-input"
+                  value="medium"
+                />
+                <label for="medium">Medium</label>
+              </div>
+
+              <div class="info__settings-select-option-list">
+                <input
+                  name="difficulty"
+                  type="radio"
+                  class="info__settings-select-input"
+                  value="hard"
+                />
+                <label for="hard">Hard</label>
+              </div>
+            </div>
+          </div>
+          <div class="info__settings-time-select">
+            <div name="mode" class="info__settings-select--mobile">
+              Timed(60s)
+              <img
+                src="assets/images/icon-down-arrow.svg"
+                alt="down-arrow-icon"
+              />
+            </div>
+
+            <div class="info__settings-select-options">
+              <div class="info__settings-select-option-list">
+                <input
+                  name="time"
+                  type="radio"
+                  class="info__settings-select-input"
+                  value="timed"
+                  checked
+                />
+                <label for="hard">Timed (60s)</label>
+              </div>
+              <div class="info__settings-select-option-list">
+                <input
+                  name="time"
+                  type="radio"
+                  class="info__settings-select-input"
+                  value="passage"
+                />
+                <label for="hard">Passage (60s)</label>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="info__settings">

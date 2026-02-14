@@ -120,8 +120,6 @@ function handleSettingsChange(e) {
   }
 }
 
-//  to init/ render fun
-
 document.addEventListener("keydown", handleKeyPress);
 
 DOMElements.info.addEventListener("click", handleSettingsClick);
