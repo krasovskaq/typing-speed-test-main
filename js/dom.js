@@ -6,6 +6,7 @@ export const DOMElements = {
   selects: document.querySelectorAll(".info__settings-select--mobile"),
   difficultySelectors: document.querySelectorAll(".info__settings--mobile"),
   difficulty: document.querySelector(".info__settings-difficulty"),
+  optionsInputs: document.querySelectorAll(".info__settings-select-label"),
   options: document.querySelectorAll(".info__settings-select-options"),
   mode: document.querySelector(".info__settings-mode"),
   start: document.querySelector(".modal-start"),

@@ -136,6 +136,27 @@ function handleSettingsChange(e) {
   // }
 }
 
+function handleInputClick(e) {
+  let label = e.target;
+  let input = label.parentElement.querySelector(".info__settings-select-input");
+  console.log(input);
+  if (input) {
+    console.log(input.getAttribute("value"));
+
+    let type = input.getAttribute("name");
+    let value = input.getAttribute("value");
+
+    setState(type, value);
+
+    if (type === "difficulty") {
+      setTestText();
+      renderText();
+    } else if (type === "mode") {
+      setTime(value);
+      renderTime();
+    }
+  }
+}
 document.addEventListener("keydown", handleKeyPress);
 
 DOMElements.info.addEventListener("click", handleSettingsClick);
@@ -153,5 +174,8 @@ DOMElements.selects.forEach((button) =>
   button.addEventListener("click", (e) => handleSettingsChange(e)),
 );
 
+DOMElements.optionsInputs.forEach((input) =>
+  input.addEventListener("click", (e) => handleInputClick(e)),
+);
 window.addEventListener("resize", () => renderHighScore());
 initApp();
