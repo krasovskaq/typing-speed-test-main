@@ -126,3 +126,11 @@ export function hideOptionsList(button) {
 
   // img rotate 0
 }
+
+export function blurTurnOn() {
+  DOMElements.testField.classList.add("test__field");
+}
+
+export function blurTurnOff() {
+  DOMElements.testField.classList.toggle("test__field--blurry");
+}

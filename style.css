@@ -344,10 +344,20 @@ img {
 }
 
 .test__field {
-  margin-top: 2rem;
-  filter: blur(5px);
   height: 100%;
   font-size: 1.5rem;
+  margin-top: 2rem;
+  filter: blur(0px);
+  transition: filter .2s ease;
+
+}
+
+.test__field--blurry {
+  height: 100%;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  filter: blur(5px);
+
 }
 
 
