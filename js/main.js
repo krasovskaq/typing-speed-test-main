@@ -3,10 +3,12 @@ import {
   DOMElements,
   activateButton,
   deactivateButton,
+  hideOptionsList,
   renderHighScore,
   renderText,
   renderTime,
   showHighScore,
+  showOptionsList,
 } from "./dom.js";
 
 import { handleBackspace, handleChar, clearCurrentChar } from "./typingText.js";
@@ -106,18 +108,32 @@ function handleSettingsClick(e) {
 }
 
 function handleSettingsChange(e) {
-  let select = e.target;
-  let selectedValue = e.target.value;
-  console.log(e.target.value);
-  if (e.target.getAttribute("name") === "difficulty") {
-    setState(selectedValue, "difficulty");
-    setTestText();
-    renderText();
-  } else if (e.target.getAttribute("name") === "mode") {
-    setState(selectedValue, "mode");
-    setTime(selectedValue);
-    renderTime();
+  let button = e.target;
+  if (button.tagName !== "BUTTON") {
+    return;
   }
+  let attribute = button.dataset.open;
+  console.log(attribute);
+  if (attribute == "false") {
+    showOptionsList(button);
+    button.setAttribute("data-open", "true");
+  } else {
+    hideOptionsList(button);
+    button.setAttribute("data-open", "false");
+  }
+
+  // let select = e.target;
+  // let selectedValue = e.target.value;
+  // console.log(e.target.value);
+  // if (e.target.getAttribute("name") === "difficulty") {
+  //   setState(selectedValue, "difficulty");
+  //   setTestText();
+  //   renderText();
+  // } else if (e.target.getAttribute("name") === "mode") {
+  //   setState(selectedValue, "mode");
+  //   setTime(selectedValue);
+  //   renderTime();
+  // }
 }
 
 document.addEventListener("keydown", handleKeyPress);
@@ -133,8 +149,8 @@ DOMElements.restartButtons.forEach((button) =>
   button.addEventListener("click", () => restartTest()),
 );
 
-DOMElements.selects.forEach((element) =>
-  element.addEventListener("change", (e) => handleSettingsChange(e)),
+DOMElements.selects.forEach((button) =>
+  button.addEventListener("click", (e) => handleSettingsChange(e)),
 );
 
 window.addEventListener("resize", () => renderHighScore());

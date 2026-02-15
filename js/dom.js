@@ -4,7 +4,9 @@ export const DOMElements = {
   personalBest: document.querySelector(".personal-best__scores"),
   info: document.querySelector(".info__settings"),
   selects: document.querySelectorAll(".info__settings-select--mobile"),
+  difficultySelectors: document.querySelectorAll(".info__settings--mobile"),
   difficulty: document.querySelector(".info__settings-difficulty"),
+  options: document.querySelectorAll(".info__settings-select-options"),
   mode: document.querySelector(".info__settings-mode"),
   start: document.querySelector(".modal-start"),
   testField: document.querySelector(".test__field"),
@@ -92,4 +94,34 @@ export function showResults(wpm, accuracy) {
 
 export function showHighScore(score) {
   DOMElements.personalBest.innerText = `Personal best:${score} WPM`;
+}
+
+export function showOptionsList(button) {
+  let type = button.dataset.type;
+  if (type === "difficulty") {
+    DOMElements.options[0].classList.remove(
+      "info__settings-select-options--disabled",
+    );
+  } else {
+    DOMElements.options[1].classList.remove(
+      "info__settings-select-options--disabled",
+    );
+  }
+
+  // img rotate 90
+}
+
+export function hideOptionsList(button) {
+  let type = button.dataset.type;
+  if (type === "difficulty") {
+    DOMElements.options[0].classList.add(
+      "info__settings-select-options--disabled",
+    );
+  } else {
+    DOMElements.options[1].classList.add(
+      "info__settings-select-options--disabled",
+    );
+  }
+
+  // img rotate 0
 }

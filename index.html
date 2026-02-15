@@ -44,15 +44,22 @@
 
         <div class="info__settings--mobile">
           <div class="info__settings-difficulty-select">
-            <div name="difficulty" class="info__settings-select--mobile">
-              Easy
+            <button
+              class="info__settings-select--mobile"
+              data-open="false"
+              data-type="difficulty"
+            >
+              <p class="info__settings-difficulty-selected">Easy</p>
               <img
+                class="info__settings-difficulty-arrow"
                 src="assets/images/icon-down-arrow.svg"
                 alt="down-arrow-icon"
               />
-            </div>
-            <div class="info__settings-select-options">
-              <div class="info__settings-select-option-list">
+            </button>
+            <div
+              class="info__settings-select-options info__settings-select-options--disabled"
+            >
+              <div class="info__settings-select-option">
                 <input
                   name="difficulty"
                   type="radio"
@@ -64,7 +71,7 @@
                 <label for="easy">Easy</label>
               </div>
 
-              <div class="info__settings-select-option-list">
+              <div class="info__settings-select-option">
                 <input
                   name="difficulty"
                   type="radio"
@@ -75,7 +82,7 @@
                 <label for="medium">Medium</label>
               </div>
 
-              <div class="info__settings-select-option-list">
+              <div class="info__settings-select-option">
                 <input
                   name="difficulty"
                   type="radio"
@@ -87,16 +94,23 @@
             </div>
           </div>
           <div class="info__settings-time-select">
-            <div name="mode" class="info__settings-select--mobile">
-              Timed(60s)
+            <button
+              class="info__settings-select--mobile"
+              data-open="false"
+              data-type="time"
+            >
+              <p class="info__settings-time-selected">Timed(60s)</p>
               <img
+                class="info__settings-time-arrow"
                 src="assets/images/icon-down-arrow.svg"
                 alt="down-arrow-icon"
               />
-            </div>
+            </button>
 
-            <div class="info__settings-select-options">
-              <div class="info__settings-select-option-list">
+            <div
+              class="info__settings-select-options info__settings-select-options--disabled"
+            >
+              <div class="info__settings-select-option">
                 <input
                   name="time"
                   type="radio"
@@ -106,7 +120,7 @@
                 />
                 <label for="hard">Timed (60s)</label>
               </div>
-              <div class="info__settings-select-option-list">
+              <div class="info__settings-select-option">
                 <input
                   name="time"
                   type="radio"
