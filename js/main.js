@@ -177,5 +177,6 @@ DOMElements.selects.forEach((button) =>
 DOMElements.optionsInputs.forEach((input) =>
   input.addEventListener("click", (e) => handleInputClick(e)),
 );
+
 window.addEventListener("resize", () => renderHighScore());
 initApp();

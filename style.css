@@ -31,7 +31,13 @@
 
   /* GREEN */
 
+  --green-500: hsl(140, 63%, 57%, 0.8);
+
   --green-500: hsl(140, 63%, 57%);
+
+
+  --green-500-05: hsla(140, 63%, 57%, 0.3);
+  --green-500-03: hsla(140, 63%, 57%, 0.2);
 
   /* YELLOW */
 
@@ -71,17 +77,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
 
 
 }
 
-img {
-  border: none;
-  /* Убираем рамку */
-  outline: none;
-  /* Убираем обводку */
-
-}
 
 .header__logo-icon {
   display: flex;
@@ -94,7 +94,6 @@ img {
 
   width: 30px;
   height: 30px;
-
 
 
 }
@@ -398,11 +397,78 @@ img {
 }
 
 .modal-complete {
-  display: block;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  position: absolute;
+  top: 5%;
+  padding-top: 3rem;
+  height: 100%;
+
+
+  z-index: 1;
+  background-color: var(--neutral-900);
 }
 
 .modal-complete--disabled {
   display: none;
+}
+
+.modal-complete__logo {
+  margin-bottom: 2.5rem;
+
+  border-radius: 50%;
+}
+
+.modal-complete__logo-icon {
+  width: 50px;
+  height: 50px;
+  background: url(assets/images/icon-completed.svg);
+  background-color: transparent;
+  background-position: center;
+  border-radius: 50%;
+  box-shadow:
+    0px 0px 1px 8px var(--green-500-05),
+    0px 0px 1px 15px var(--green-500-03);
+}
+
+.modal-complete__title {
+  font-size: 1.5rem;
+}
+
+.modal-complete__paragraph {
+  color: var(--neutral-400);
+  margin: .5rem 0;
+  padding: 0 .7rem;
+  text-align: center;
+}
+
+
+.modal-complete__test-result {
+  display: flex;
+  gap: 2rem;
+  flex-direction: column;
+
+}
+
+.modal-complete__test-result-item {
+  border: 1px var(--neutral-0) solid;
+  border-radius: 8px;
+  width: 380px;
+  height: 100px;
+  padding: 1rem;
+}
+
+.modal-complete__button {
+  padding: 1rem;
+  font: inherit;
+  font-weight: var(--bold);
+
+  border-radius: 8px;
+  border: none;
+  margin-top: 2rem;
 }
 
 .test__restart-panel {
