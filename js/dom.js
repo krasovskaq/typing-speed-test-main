@@ -11,6 +11,7 @@ export const DOMElements = {
   mode: document.querySelector(".info__settings-mode"),
   start: document.querySelector(".modal-start"),
   testField: document.querySelector(".test__field"),
+  restartPanel: document.querySelector(".test__restart-panel--disabled"),
   timer: document.querySelector(".info__statistics-time"),
   modalStart: document.querySelector(".modal-start"),
   modalComplete: document.querySelector(".modal-complete"),
@@ -127,10 +128,10 @@ export function hideOptionsList(button) {
   // img rotate 0
 }
 
-export function blurTurnOn() {
-  DOMElements.testField.classList.add("test__field");
+export function toggleBlur() {
+  DOMElements.testField.classList.toggle("test__field--blurry");
 }
 
-export function blurTurnOff() {
-  DOMElements.testField.classList.toggle("test__field--blurry");
+export function toggleRestartPanel() {
+  DOMElements.restartPanel.classList.toggle("test__restart-panel--disabled");
 }

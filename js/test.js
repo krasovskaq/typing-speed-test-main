@@ -1,14 +1,21 @@
 import { testStates, clearStats } from "./state.js";
 import { startTimer, stopTimer } from "./timer.js";
 import { showStartModal, hideStartModal } from "./startModal.js";
-import { DOMElements, renderTime, clearResults, blurTurnOff } from "./dom.js";
+import {
+  DOMElements,
+  renderTime,
+  clearResults,
+  toggleBlur,
+  toggleRestartPanel,
+} from "./dom.js";
 import { countResults } from "./countResults.js";
 import { showResultModal, hideResultModal } from "./resultModal.js";
 import { checkAndSaveHighScore } from "./localStorage.js";
 import { setInitialCursor, clearChars } from "./typingText.js";
 export function startTest() {
   testStates.session.isRunning = true;
-  blurTurnOff();
+  toggleRestartPanel();
+  toggleBlur();
   hideStartModal();
   startTimer();
   setInitialCursor();
@@ -24,7 +31,6 @@ export function finishTest() {
 }
 
 export function restartTest() {
-  alert("hello!");
   if (
     !DOMElements.modalComplete.classList.contains("modal-complete--disabled")
   ) {
@@ -40,4 +46,6 @@ export function restartTest() {
 
   renderTime();
   showStartModal();
+  toggleBlur();
+  toggleRestartPanel();
 }
