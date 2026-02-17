@@ -408,23 +408,43 @@ body {
   height: 100%;
 
 
+
   z-index: 1;
   background-color: var(--neutral-900);
+
+
+  background-image: url(assets/images/pattern-confetti.svg);
+  background-repeat: no-repeat;
+  background-position: 10% 94%;
+  background-size: 100vh, 100vw;
+
 }
+
+
+.modal-complete--normal {
+  background-image: url(assets/images/pattern-star-2.svg), url(assets/images/pattern-star-1.svg);
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0% 8%, 90% 85%;
+  background-size: 20px, 40px;
+
+}
+
+.modal-complete--normal--newpb {}
 
 .modal-complete--disabled {
   display: none;
+
 }
 
 .modal-complete__logo {
   margin-bottom: 2.5rem;
-
   border-radius: 50%;
 }
 
 .modal-complete__logo-icon {
   width: 50px;
   height: 50px;
+
   background: url(assets/images/icon-completed.svg);
   background-color: transparent;
   background-position: center;
@@ -436,11 +456,13 @@ body {
 
 .modal-complete__title {
   font-size: 1.5rem;
+
+
 }
 
 .modal-complete__paragraph {
   color: var(--neutral-400);
-  margin: .5rem 0;
+  margin: .5rem 0 1.5rem 0;
   padding: 0 .7rem;
   text-align: center;
 }
@@ -448,27 +470,51 @@ body {
 
 .modal-complete__test-result {
   display: flex;
-  gap: 2rem;
+  gap: 1rem;
   flex-direction: column;
+  width: 100%;
 
 }
 
 .modal-complete__test-result-item {
-  border: 1px var(--neutral-0) solid;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+
+  border: 1px var(--neutral-400) solid;
   border-radius: 8px;
-  width: 380px;
-  height: 100px;
-  padding: 1rem;
+
+  width: 315px;
+  height: 95px;
+  padding: 1rem 1.5rem;
+
+  color: var(--neutral-400);
+  font-size: 1.2em;
+
+}
+
+.modal-complete__test-result-span {
+  font-size: 1.5rem;
+  font-weight: var(--bold);
 }
 
 .modal-complete__button {
+  display: flex;
+
+  gap: 10px;
   padding: 1rem;
   font: inherit;
   font-weight: var(--bold);
+  font-size: 1.2rem;
 
-  border-radius: 8px;
+  border-radius: 12px;
   border: none;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
+}
+
+.modal-complete__button-icon {
+  filter: brightness(0);
+  width: 20px;
 }
 
 .test__restart-panel {
@@ -514,7 +560,6 @@ body {
   }
 
 
-
   .info__settings--mobile {
     display: none;
   }
@@ -522,4 +567,18 @@ body {
   .info__settings {
     display: block;
   }
+}
+
+/* UTILITY CLASSES */
+
+.text-white {
+  color: var(--neutral-0);
+}
+
+.text-red {
+  color: var(--red-500);
+}
+
+.text-green {
+  color: var(--green-500);
 }

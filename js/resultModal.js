@@ -6,7 +6,7 @@ export const modalCompleteStates = {
     icon: "icon-completed",
     header: "Baseline Established!",
     paragraph:
-      "You've set the bar. Now the real channel begins—time to beat it!",
+      "You've set the bar. Now the real challenge begins—time to beat it.",
     button: "Beat This Score",
   },
 
@@ -39,9 +39,9 @@ export function showResultModal(wpm, accuracy) {
     showNormalGame();
   }
 
-  DOMElements.modalCompleteWpm.innerText = `WPM: ${wpm}`;
-  DOMElements.modalCompleteAccuracy.innerText = `Accuracy: ${accuracy}%`;
-  DOMElements.modalCompleteCharacters.innerText = `Characters ${testStates.stats.correct}/${testStates.stats.wrong}`;
+  DOMElements.modalCompleteWpm.innerHTML = `WPM: <span class='modal-complete__test-result-span text-white'>${wpm}</span>`;
+  DOMElements.modalCompleteAccuracy.innerHTML = `Accuracy: <span class='modal-complete__test-result-span text-red'>${accuracy}%</span>`;
+  DOMElements.modalCompleteCharacters.innerHTML = `Characters <span class='modal-complete__test-result-span'><span class='text-green'>${testStates.stats.correct}</span>/<span class='text-red'>${testStates.stats.wrong}</span></span>`;
 }
 
 function showFirstGame() {
@@ -53,8 +53,7 @@ function showFirstGame() {
     modalCompleteStates.firstTest.header;
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.firstTest.paragraph;
-  DOMElements.modalCompleteButton.innerText =
-    modalCompleteStates.firstTest.button;
+  DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.firstTest.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
 }
 
 function showNormalGame() {
@@ -65,7 +64,7 @@ function showNormalGame() {
   DOMElements.modalCompleteTitle.innerText = modalCompleteStates.normal.header;
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.normal.paragraph;
-  DOMElements.modalCompleteButton.innerText = modalCompleteStates.normal.button;
+  DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.normal.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
 }
 
 function showNewScore() {
@@ -77,10 +76,9 @@ function showNewScore() {
     modalCompleteStates.newScore.header;
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.newScore.paragraph;
-  DOMElements.modalCompleteButton.innerText =
-    modalCompleteStates.newScore.button;
+  DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.newScore.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
 }
 
 export function hideResultModal() {
-  DOMElements.modalComplete.classList.add("modal-complete--disabled");
+  DOMElements.modalComplete.classList.toggle("modal-complete--disabled");
 }
