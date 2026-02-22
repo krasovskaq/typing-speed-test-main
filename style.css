@@ -67,6 +67,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+
   padding: 1rem;
 }
 
@@ -225,10 +226,11 @@ body {
   padding-left: 1rem;
 }
 
+
 .info__settings-select-options {
 
   position: absolute;
-
+  appearance: none;
   top: 40px;
   z-index: 4;
   display: flex;
@@ -303,8 +305,6 @@ body {
 
 
 
-
-
 .info__settings-difficulty-selected,
 .info__settings-difficulty-arrow,
 .info__settings-time-selected,
@@ -313,6 +313,10 @@ body {
 
 }
 
+.info__settings-time-arrow,
+.info__settings-difficulty-arrow {
+  width: 15px;
+}
 
 .info__settings {
   display: none;
@@ -403,9 +407,11 @@ body {
 
   align-items: center;
   position: absolute;
-  top: 5%;
-  padding-top: 3rem;
+  top: 5.5%;
+  left: 0;
+  padding: 3rem 1rem 1rem 1rem;
   height: 100%;
+  width: 100vw;
 
 
 
@@ -415,8 +421,8 @@ body {
 
   background-image: url(assets/images/pattern-confetti.svg);
   background-repeat: no-repeat;
-  background-position: 10% 94%;
-  background-size: 100vh, 100vw;
+  background-position: 9% 95%;
+  background-size: 95vh, 95vw;
 
 }
 
@@ -484,7 +490,7 @@ body {
   border: 1px var(--neutral-400) solid;
   border-radius: 8px;
 
-  width: 315px;
+  min-width: 315px;
   height: 95px;
   padding: 1rem 1.5rem;
 
