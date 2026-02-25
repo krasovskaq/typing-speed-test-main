@@ -453,6 +453,7 @@ body {
 }
 
 .modal-complete__logo-icon {
+
   width: 50px;
   height: 50px;
 
@@ -463,6 +464,21 @@ body {
   box-shadow:
     0px 0px 1px 8px var(--green-500-05),
     0px 0px 1px 15px var(--green-500-03);
+
+}
+
+
+
+.modal-complete__logo-icon-new-score {
+  width: 70px;
+  height: 70px;
+
+  background: url(assets/images/icon-new-pb.svg);
+  background-position: center;
+  background-size: contain;
+  box-shadow: none;
+  border-radius: 0;
+
 }
 
 .modal-complete__title {

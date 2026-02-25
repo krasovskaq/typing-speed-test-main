@@ -48,10 +48,6 @@ export function showResultModal(wpm, accuracy) {
 }
 
 function showFirstGame() {
-  DOMElements.modalCompleteIcon.setAttribute(
-    "src",
-    `assets/images/${modalCompleteStates.firstTest.icon}.svg`,
-  );
   DOMElements.modalCompleteTitle.innerText =
     modalCompleteStates.firstTest.header;
   DOMElements.modalCompleteParagraph.innerText =
@@ -61,10 +57,6 @@ function showFirstGame() {
 }
 
 function showNormalGame() {
-  DOMElements.modalCompleteIcon.setAttribute(
-    "src",
-    `assets/images/${modalCompleteStates.normal.icon}.svg`,
-  );
   DOMElements.modalCompleteTitle.innerText = modalCompleteStates.normal.header;
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.normal.paragraph;
@@ -79,10 +71,18 @@ function showNewScore() {
     modalCompleteStates.newScore.paragraph;
   DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.newScore.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
   DOMElements.modalComplete.classList.add("modal-complete--new-score");
+  DOMElements.modalComplete.classList.remove("modal-complete__logo-icon");
+  DOMElements.modalCompleteIcon.classList.add(
+    "modal-complete__logo-icon-new-score",
+  );
 }
 
 export function hideResultModal() {
   DOMElements.modalComplete.classList.toggle("modal-complete--disabled");
   DOMElements.modalComplete.classList.remove("modal-complete--normal");
   DOMElements.modalComplete.classList.remove("modal-complete--new-score");
+  DOMElements.modalComplete.classList.add("modal-complete__logo-icon");
+  DOMElements.modalCompleteIcon.classList.remove(
+    "modal-complete__logo-icon-new-score",
+  );
 }
