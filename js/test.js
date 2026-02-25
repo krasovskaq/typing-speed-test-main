@@ -7,10 +7,11 @@ import {
   clearResults,
   toggleBlur,
   toggleRestartPanel,
+  renderHighScore,
 } from "./dom.js";
 import { countResults } from "./countResults.js";
 import { showResultModal, hideResultModal } from "./resultModal.js";
-import { checkAndSaveHighScore } from "./localStorage.js";
+import { checkAndSaveHighScore, loadHighScore } from "./localStorage.js";
 import { setInitialCursor, clearChars } from "./typingText.js";
 export function startTest() {
   testStates.session.isRunning = true;
@@ -22,12 +23,14 @@ export function startTest() {
 }
 
 export function finishTest() {
-  stopTimer();
-
   const { wpm, accuracy } = countResults();
 
   checkAndSaveHighScore(wpm);
+  stopTimer();
   showResultModal(wpm, accuracy);
+  let score = loadHighScore();
+  console.log(wpm, accuracy);
+  renderHighScore(score);
 }
 
 export function restartTest() {

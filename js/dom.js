@@ -72,11 +72,11 @@ export function renderTimer(time) {
   }
   DOMElements.timer.innerHTML = `Time: <span class="info__statistics-span">${minutes}:${seconds}</span>`;
 }
-export function renderHighScore() {
+export function renderHighScore(score) {
   if (window.innerWidth <= 500) {
-    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Best:</span> ${testStates.states.highScore} WPM`;
+    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Best: </span> ${score ?? 0} WPM`;
   } else {
-    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Personal Best:</span> ${testStates.states.highScore} WPM`;
+    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Personal Best: </span> ${score ?? 0} WPM`;
   }
 }
 export function clearResults() {
@@ -92,10 +92,6 @@ export function showResults(wpm, accuracy) {
 
   wpmDisplay.innerHTML = `WPM:  <span class="info__statistics-span">${wpm}</span>`;
   accuracyDisplay.innerHTML = `Accuracy: <span class="info__statistics-span">${accuracy}</span>`;
-}
-
-export function showHighScore(score) {
-  DOMElements.personalBest.innerText = `Personal best:${score} WPM`;
 }
 
 export function showOptionsList(button) {

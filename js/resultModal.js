@@ -1,6 +1,6 @@
 import { testStates } from "./state.js";
-import { DOMElements } from "./dom.js";
-import { showHighScore } from "./dom.js";
+import { DOMElements, renderHighScore } from "./dom.js";
+
 export const modalCompleteStates = {
   firstTest: {
     icon: "icon-completed",
@@ -28,13 +28,16 @@ export const modalCompleteStates = {
 export function showResultModal(wpm, accuracy) {
   DOMElements.modalComplete.classList.remove("modal-complete--disabled");
 
-  if (testStates.states.isNewScore === true) {
+  if (
+    testStates.states.isNewScore === true &&
+    testStates.states.isFirstGame === false
+  ) {
     showNewScore();
-    showHighScore(testStates.states.highScore);
+    renderHighScore(testStates.states.highScore);
     return;
   }
-  if (testStates.states.highScore === 0) {
-    showFirstGame(); // save in storage
+  if (testStates.states.isFirstGame) {
+    showFirstGame();
   } else {
     showNormalGame();
   }
@@ -54,6 +57,7 @@ function showFirstGame() {
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.firstTest.paragraph;
   DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.firstTest.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
+  DOMElements.modalComplete.classList.add("modal-complete--normal");
 }
 
 function showNormalGame() {
@@ -68,10 +72,6 @@ function showNormalGame() {
 }
 
 function showNewScore() {
-  DOMElements.modalCompleteIcon.setAttribute(
-    "src",
-    `assets/images/${modalCompleteStates.newScore.icon}.svg`,
-  );
   DOMElements.modalCompleteTitle.innerText =
     modalCompleteStates.newScore.header;
   DOMElements.modalCompleteParagraph.innerText =

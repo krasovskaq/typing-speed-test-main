@@ -7,7 +7,6 @@ import {
   renderHighScore,
   renderText,
   renderTime,
-  showHighScore,
   showOptionsList,
 } from "./dom.js";
 
@@ -56,11 +55,10 @@ async function initApp() {
   setTime(testStates.settings.mode);
 
   const score = loadHighScore();
-  showHighScore(score);
 
   const testText = setTestText();
   renderText(testText);
-  renderHighScore();
+  renderHighScore(score);
 }
 
 // ===== EVENTS =====

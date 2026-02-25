@@ -419,10 +419,7 @@ body {
   background-color: var(--neutral-900);
 
 
-  background-image: url(assets/images/pattern-confetti.svg);
-  background-repeat: no-repeat;
-  background-position: 9% 95%;
-  background-size: 95vh, 95vw;
+
 
 }
 
@@ -430,8 +427,16 @@ body {
 .modal-complete--normal {
   background-image: url(assets/images/pattern-star-2.svg), url(assets/images/pattern-star-1.svg);
   background-repeat: no-repeat, no-repeat;
-  background-position: 0% 8%, 90% 85%;
+  background-position: 0% 10%, 90% 85%;
   background-size: 20px, 40px;
+
+}
+
+.modal-complete--new-score {
+  background-image: url(assets/images/pattern-confetti.svg);
+  background-repeat: no-repeat;
+  background-position: 9% 95%;
+  background-size: 95vh, 95vw;
 
 }
 

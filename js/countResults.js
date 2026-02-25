@@ -13,7 +13,7 @@ export function countResults() {
   const accuracy = countAccuracy(correct, typed) ?? 0;
 
   const wpm = countWpm(typed, timeInMinutes) ?? 0;
-
+  console.log(wpm);
   return { wpm, accuracy };
 }
 
