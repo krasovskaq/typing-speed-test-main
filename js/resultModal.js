@@ -26,25 +26,29 @@ export const modalCompleteStates = {
 };
 
 export function showResultModal(wpm, accuracy) {
+  DOMElements.modalCompleteWpm.innerHTML = `WPM: <span class='modal-complete__test-result-span text-white'>${wpm ?? 0}</span>`;
+  DOMElements.modalCompleteAccuracy.innerHTML = `Accuracy: <span class='modal-complete__test-result-span text-red'>${accuracy ?? 0}%</span>`;
+  DOMElements.modalCompleteCharacters.innerHTML = `Characters <span class='modal-complete__test-result-span'><span class='text-green'>${testStates.stats.correct ?? 0}</span>/<span class='text-red'>${testStates.stats.wrong ?? 0}</span></span>`;
   DOMElements.modalComplete.classList.remove("modal-complete--disabled");
 
   if (
     testStates.states.isNewScore === true &&
     testStates.states.isFirstGame === false
   ) {
+    DOMElements.modalComplete.classList.add("modal-complete--new-score");
+    DOMElements.modalCompleteIcon.classList =
+      "modal-complete__logo-icon-new-score";
     showNewScore();
     renderHighScore(testStates.states.highScore);
     return;
   }
+  DOMElements.modalComplete.classList.add("modal-complete--normal");
+  DOMElements.modalCompleteIcon.classList = "modal-complete__logo-icon";
   if (testStates.states.isFirstGame) {
     showFirstGame();
   } else {
     showNormalGame();
   }
-
-  DOMElements.modalCompleteWpm.innerHTML = `WPM: <span class='modal-complete__test-result-span text-white'>${wpm ?? 0}</span>`;
-  DOMElements.modalCompleteAccuracy.innerHTML = `Accuracy: <span class='modal-complete__test-result-span text-red'>${accuracy ?? 0}%</span>`;
-  DOMElements.modalCompleteCharacters.innerHTML = `Characters <span class='modal-complete__test-result-span'><span class='text-green'>${testStates.stats.correct ?? 0}</span>/<span class='text-red'>${testStates.stats.wrong ?? 0}</span></span>`;
 }
 
 function showFirstGame() {
@@ -53,7 +57,6 @@ function showFirstGame() {
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.firstTest.paragraph;
   DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.firstTest.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
-  DOMElements.modalComplete.classList.add("modal-complete--normal");
 }
 
 function showNormalGame() {
@@ -61,7 +64,6 @@ function showNormalGame() {
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.normal.paragraph;
   DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.normal.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
-  DOMElements.modalComplete.classList.add("modal-complete--normal");
 }
 
 function showNewScore() {
@@ -70,19 +72,13 @@ function showNewScore() {
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.newScore.paragraph;
   DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.newScore.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
-  DOMElements.modalComplete.classList.add("modal-complete--new-score");
-  DOMElements.modalComplete.classList.remove("modal-complete__logo-icon");
-  DOMElements.modalCompleteIcon.classList.add(
-    "modal-complete__logo-icon-new-score",
-  );
 }
 
 export function hideResultModal() {
-  DOMElements.modalComplete.classList.toggle("modal-complete--disabled");
-  DOMElements.modalComplete.classList.remove("modal-complete--normal");
-  DOMElements.modalComplete.classList.remove("modal-complete--new-score");
-  DOMElements.modalComplete.classList.add("modal-complete__logo-icon");
-  DOMElements.modalCompleteIcon.classList.remove(
-    "modal-complete__logo-icon-new-score",
+  DOMElements.modalComplete.classList.remove(
+    "modal-complete--new-score",
+    "modal-complete--normal",
   );
+
+  DOMElements.modalComplete.classList.add("modal-complete--disabled");
 }
