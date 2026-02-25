@@ -2,15 +2,13 @@ import { testStates } from "./state.js";
 
 export function checkAndSaveHighScore(score) {
   let highScore = loadHighScore();
-  if (highScore != 0) {
+  if (highScore != 0 && testStates.states.isFirstGame === true) {
     testStates.states.isFirstGame = false;
   }
 
-  if (score <= testStates.states.highScore) return;
+  if (score <= highScore) return;
 
-  testStates.states.highScore = score;
   testStates.states.isNewScore = true;
-
   saveHighScore(score);
 }
 function saveHighScore(score) {

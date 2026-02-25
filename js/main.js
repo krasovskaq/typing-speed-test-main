@@ -47,9 +47,10 @@ export function pickRandomText() {
   ].text;
 }
 
-async function initApp() {
+export async function initApp() {
   const text = await loadText();
   testStates.text.textByDifficulty = await loadText();
+  testStates.states.isNewScore = false;
 
   initializeSettings();
   setTime(testStates.settings.mode);

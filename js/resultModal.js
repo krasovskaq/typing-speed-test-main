@@ -42,9 +42,9 @@ export function showResultModal(wpm, accuracy) {
     showNormalGame();
   }
 
-  DOMElements.modalCompleteWpm.innerHTML = `WPM: <span class='modal-complete__test-result-span text-white'>${wpm}</span>`;
-  DOMElements.modalCompleteAccuracy.innerHTML = `Accuracy: <span class='modal-complete__test-result-span text-red'>${accuracy}%</span>`;
-  DOMElements.modalCompleteCharacters.innerHTML = `Characters <span class='modal-complete__test-result-span'><span class='text-green'>${testStates.stats.correct}</span>/<span class='text-red'>${testStates.stats.wrong}</span></span>`;
+  DOMElements.modalCompleteWpm.innerHTML = `WPM: <span class='modal-complete__test-result-span text-white'>${wpm ?? 0}</span>`;
+  DOMElements.modalCompleteAccuracy.innerHTML = `Accuracy: <span class='modal-complete__test-result-span text-red'>${accuracy ?? 0}%</span>`;
+  DOMElements.modalCompleteCharacters.innerHTML = `Characters <span class='modal-complete__test-result-span'><span class='text-green'>${testStates.stats.correct ?? 0}</span>/<span class='text-red'>${testStates.stats.wrong ?? 0}</span></span>`;
 }
 
 function showFirstGame() {
@@ -69,6 +69,7 @@ function showNormalGame() {
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.normal.paragraph;
   DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.normal.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
+  DOMElements.modalComplete.classList.add("modal-complete--normal");
 }
 
 function showNewScore() {
@@ -77,8 +78,11 @@ function showNewScore() {
   DOMElements.modalCompleteParagraph.innerText =
     modalCompleteStates.newScore.paragraph;
   DOMElements.modalCompleteButton.innerHTML = `${modalCompleteStates.newScore.button}<img class='modal-complete__button-icon' src="assets/images/icon-restart.svg" />`;
+  DOMElements.modalComplete.classList.add("modal-complete--new-score");
 }
 
 export function hideResultModal() {
   DOMElements.modalComplete.classList.toggle("modal-complete--disabled");
+  DOMElements.modalComplete.classList.remove("modal-complete--normal");
+  DOMElements.modalComplete.classList.remove("modal-complete--new-score");
 }

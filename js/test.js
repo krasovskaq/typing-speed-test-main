@@ -1,3 +1,4 @@
+import { initApp } from "./main.js";
 import { testStates, clearStats } from "./state.js";
 import { startTimer, stopTimer } from "./timer.js";
 import { showStartModal, hideStartModal } from "./startModal.js";
@@ -38,6 +39,7 @@ export function restartTest() {
     !DOMElements.modalComplete.classList.contains("modal-complete--disabled")
   ) {
     hideResultModal();
+    initApp();
   }
 
   stopTimer();

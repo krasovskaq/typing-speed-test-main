@@ -427,7 +427,7 @@ body {
 .modal-complete--normal {
   background-image: url(assets/images/pattern-star-2.svg), url(assets/images/pattern-star-1.svg);
   background-repeat: no-repeat, no-repeat;
-  background-position: 0% 10%, 90% 85%;
+  background-position: 5% 8%, 95% 90%;
   background-size: 20px, 40px;
 
 }
