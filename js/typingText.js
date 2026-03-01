@@ -75,3 +75,7 @@ export function autoScroll() {
     DOMElements.testField.scrollTop = rect.bottom;
   }
 }
+
+export function scrollToTop() {
+  DOMElements.testField.scrollTop = 0;
+}

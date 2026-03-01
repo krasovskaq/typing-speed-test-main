@@ -362,6 +362,7 @@ body {
 
 
 .test__field--blurry {
+  overflow: hidden;
   height: 60vh;
   font-size: clamp(3rem, 3vh, 4rem);
   margin-top: 2rem;
