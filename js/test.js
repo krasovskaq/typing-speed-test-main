@@ -13,7 +13,7 @@ import {
 import { countResults } from "./countResults.js";
 import { showResultModal, hideResultModal } from "./resultModal.js";
 import { checkAndSaveHighScore, loadHighScore } from "./localStorage.js";
-import { setInitialCursor, clearChars } from "./typingText.js";
+import { setInitialCursor, clearChars, autoScroll } from "./typingText.js";
 export function startTest() {
   testStates.session.isRunning = true;
   toggleRestartPanel();

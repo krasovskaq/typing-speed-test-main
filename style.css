@@ -347,17 +347,23 @@ body {
 }
 
 .test__field {
-  height: 85%;
-  font-size: 1.5rem;
-  margin-top: 2rem;
+
+  overflow: auto;
+  scrollbar-width: none;
+  height: 60vh;
+  font-size: clamp(3rem, 3vh, 4rem);
+  /* font-size: 1.5rem; */
+  margin: 2rem 0;
+
   filter: blur(0px);
   transition: filter .2s ease;
-
+  z-index: 1;
 }
 
+
 .test__field--blurry {
-  height: 100%;
-  font-size: 1.5rem;
+  height: 60vh;
+  font-size: clamp(3rem, 3vh, 4rem);
   margin-top: 2rem;
   filter: blur(5px);
 
@@ -552,6 +558,7 @@ body {
   align-items: center;
   justify-content: center;
   border-top: 1px var(--neutral-400) solid;
+
 }
 
 .test__restart-panel--disabled {

@@ -59,3 +59,19 @@ export function clearChars() {
     console.log(children);
   });
 }
+
+export function autoScroll() {
+  if (testStates.session.isRunning === false) return;
+
+  let currentChar = DOMElements.testField.querySelector(
+    ".test__char--current-text",
+  );
+  console.log(currentChar);
+  if (currentChar === null) return;
+
+  let rect = currentChar.getBoundingClientRect();
+
+  if (rect.bottom > DOMElements.testField.clientHeight) {
+    DOMElements.testField.scrollTop = rect.bottom;
+  }
+}

@@ -10,7 +10,12 @@ import {
   showOptionsList,
 } from "./dom.js";
 
-import { handleBackspace, handleChar, clearCurrentChar } from "./typingText.js";
+import {
+  handleBackspace,
+  handleChar,
+  clearCurrentChar,
+  autoScroll,
+} from "./typingText.js";
 
 import { startTest, restartTest } from "./test.js";
 
@@ -177,5 +182,6 @@ DOMElements.optionsInputs.forEach((input) =>
   input.addEventListener("click", (e) => handleInputClick(e)),
 );
 
+window.addEventListener("keydown", () => autoScroll());
 window.addEventListener("resize", () => renderHighScore());
 initApp();
