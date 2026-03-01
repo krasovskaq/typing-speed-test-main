@@ -147,3 +147,25 @@ export function renderSelectButton(type, value) {
      `;
   }
 }
+
+export function disableSettingsButtons() {
+  DOMElements.selects[0].setAttribute("disabled", true);
+  DOMElements.selects[1].setAttribute("disabled", true);
+  DOMElements.mode
+    .querySelectorAll("button")
+    .forEach((button) => button.setAttribute("disabled", true));
+  DOMElements.difficulty
+    .querySelectorAll("button")
+    .forEach((button) => button.setAttribute("disabled", true));
+}
+
+export function enableSettingsButtons() {
+  DOMElements.selects[0].removeAttribute("disabled");
+  DOMElements.selects[1].removeAttribute("disabled");
+  DOMElements.mode
+    .querySelectorAll("button")
+    .forEach((button) => button.removeAttribute("disabled"));
+  DOMElements.difficulty
+    .querySelectorAll("button")
+    .forEach((button) => button.removeAttribute("disabled"));
+}

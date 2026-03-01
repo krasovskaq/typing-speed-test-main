@@ -38,7 +38,6 @@ export function handleChar(chars, key) {
   }
   testStates.session.currentIndex++;
   testStates.stats.typed = testStates.stats.correct + testStates.stats.wrong;
-  textIsOver();
 }
 
 export function clearCurrentChar(chars, index) {
@@ -73,7 +72,7 @@ export function autoScroll() {
 
   let rect = currentChar.getBoundingClientRect();
 
-  if (rect.bottom > DOMElements.testField.clientHeight) {
+  if (rect.bottom > DOMElements.testField.clientHeight + 10) {
     DOMElements.testField.scrollTop = rect.bottom;
   }
 }

@@ -9,6 +9,8 @@ import {
   toggleBlur,
   toggleRestartPanel,
   renderHighScore,
+  disableSettingsButtons,
+  enableSettingsButtons,
 } from "./dom.js";
 import { countResults } from "./countResults.js";
 import { showResultModal, hideResultModal } from "./resultModal.js";
@@ -16,6 +18,7 @@ import { checkAndSaveHighScore, loadHighScore } from "./localStorage.js";
 import { setInitialCursor, clearChars, scrollToTop } from "./typingText.js";
 export function startTest() {
   testStates.session.isRunning = true;
+  disableSettingsButtons();
   toggleRestartPanel();
   toggleBlur();
   hideStartModal();
@@ -54,4 +57,5 @@ export function restartTest() {
   toggleBlur();
   toggleRestartPanel();
   scrollToTop();
+  enableSettingsButtons();
 }
