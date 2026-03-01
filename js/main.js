@@ -120,10 +120,8 @@ function handleSettingsChange(e) {
   let attribute = button.dataset.open;
   if (attribute == "false") {
     showOptionsList(button);
-    button.setAttribute("data-open", "true");
   } else {
     hideOptionsList(button);
-    button.setAttribute("data-open", "false");
   }
 
   // let select = e.target;

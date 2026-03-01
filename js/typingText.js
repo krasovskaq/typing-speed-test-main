@@ -1,10 +1,12 @@
 import { testStates } from "./state.js";
 import { DOMElements } from "./dom.js";
+import { finishTest } from "./test.js";
 export function clearChar(chars, index, status) {
   chars[index].classList.remove(`test__char--text-${status}`);
 }
 
 function markChar(chars, index, status) {
+  if (chars[index] === undefined) return finishTest();
   chars[index].classList.add(`test__char--text-${status}`);
 }
 export function handleBackspace(chars) {
@@ -36,9 +38,11 @@ export function handleChar(chars, key) {
   }
   testStates.session.currentIndex++;
   testStates.stats.typed = testStates.stats.correct + testStates.stats.wrong;
+  textIsOver();
 }
 
 export function clearCurrentChar(chars, index) {
+  if (chars[index] === undefined) return;
   chars[index].classList.remove("test__char--current-text");
 }
 
@@ -62,11 +66,9 @@ export function clearChars() {
 
 export function autoScroll() {
   if (testStates.session.isRunning === false) return;
-
   let currentChar = DOMElements.testField.querySelector(
     ".test__char--current-text",
   );
-  console.log(currentChar);
   if (currentChar === null) return;
 
   let rect = currentChar.getBoundingClientRect();

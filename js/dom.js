@@ -42,9 +42,9 @@ export function deactivateButton(value) {
 export function renderText() {
   return (DOMElements.testField.innerHTML = testStates.text.raw
     .split("")
-    .map((element) => {
+    .map((element, index) => {
       if (!element.includes(","))
-        return `<span class="test__char">${element}</span>`;
+        return `<span class="test__char" id="char-${index}">${element}</span>`;
     })
     .join(""));
 }
