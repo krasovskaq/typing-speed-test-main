@@ -95,6 +95,7 @@ export function showResults(wpm, accuracy) {
 }
 
 export function showOptionsList(button) {
+  button.setAttribute("data-open", "true");
   let type = button.dataset.type;
   if (type === "difficulty") {
     DOMElements.options[0].classList.remove(
@@ -110,6 +111,7 @@ export function showOptionsList(button) {
 }
 
 export function hideOptionsList(button) {
+  button.setAttribute("data-open", "false");
   let type = button.dataset.type;
   if (type === "difficulty") {
     DOMElements.options[0].classList.add(
@@ -130,4 +132,18 @@ export function toggleBlur() {
 
 export function toggleRestartPanel() {
   DOMElements.restartPanel.classList.toggle("test__restart-panel--disabled");
+}
+
+export function renderSelectButton(type, value) {
+  if (type === "difficulty") {
+    DOMElements.selects[0].innerHTML = `
+    <p class="info__settings-difficulty-selected">${value.slice(0, 1).toUpperCase() + value.slice(1)}</p>
+    <img class="info__settings-difficulty-arrow" src="assets/images/icon-down-arrow.svg" alt="down-arrow-icon">
+     `;
+  } else {
+    DOMElements.selects[1].innerHTML = `
+    <p class="info__settings-time-selected">${value.slice(0, 1).toUpperCase() + value.slice(1)}</p>
+    <img class="info__settings-time-arrow" src="assets/images/icon-down-arrow.svg" alt="down-arrow-icon">
+     `;
+  }
 }

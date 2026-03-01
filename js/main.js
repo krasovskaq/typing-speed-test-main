@@ -8,6 +8,7 @@ import {
   renderText,
   renderTime,
   showOptionsList,
+  renderSelectButton,
 } from "./dom.js";
 
 import {
@@ -117,7 +118,6 @@ function handleSettingsChange(e) {
     return;
   }
   let attribute = button.dataset.open;
-  console.log(attribute);
   if (attribute == "false") {
     showOptionsList(button);
     button.setAttribute("data-open", "true");
@@ -151,13 +151,15 @@ function handleInputClick(e) {
     let value = input.getAttribute("value");
 
     setState(type, value);
-
+    renderSelectButton(type, value);
     if (type === "difficulty") {
       setTestText();
       renderText();
+      hideOptionsList(DOMElements.selects[0]);
     } else if (type === "mode") {
       setTime(value);
       renderTime();
+      hideOptionsList(DOMElements.selects[1]);
     }
   }
 }
