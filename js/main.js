@@ -48,9 +48,19 @@ function initializeSettings() {
 }
 
 export function pickRandomText() {
-  return testStates.text.textByDifficulty[testStates.settings.difficulty][
-    Math.floor(Math.random() * testStates.settings.difficulty.length + 1)
-  ].text;
+  let difficulty =
+    testStates.text.textByDifficulty[testStates.settings.difficulty];
+  let randomIndex = Math.floor(
+    Math.random() * testStates.settings.difficulty.length + 1,
+  );
+  let pickedText = testStates.text.raw;
+
+  while (pickedText === difficulty[randomIndex].text) {
+    randomIndex = Math.floor(
+      Math.random() * testStates.settings.difficulty.length + 1,
+    );
+  }
+  return difficulty[randomIndex].text;
 }
 
 export async function initApp() {
