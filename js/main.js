@@ -37,14 +37,19 @@ async function loadText() {
 }
 
 function initializeSettings() {
+  const difficulty = testStates.settings.difficulty;
+  const timeMode = testStates.settings.mode;
   const selectedButton = document.querySelector(
-    `.info__settings-difficulty-button[data-value="easy"]`,
+    `.info__settings-difficulty-button[data-value=${difficulty}]`,
   );
   const selectedMode = document.querySelector(
-    `.info__settings-mode-button[data-value="timed"]`,
+    `.info__settings-mode-button[data-value=${timeMode}]`,
   );
+
   activateButton(selectedButton);
   activateButton(selectedMode);
+  renderSelectButton("difficulty", difficulty);
+  renderSelectButton("mode", timeMode);
 }
 
 export function pickRandomText() {
@@ -71,11 +76,22 @@ export async function initApp() {
   initializeSettings();
   setTime(testStates.settings.mode);
 
+  let testText;
+  if (testStates.states.isInit) {
+    testText = setTestText();
+  } else {
+    testText = testStates.text.chars;
+  }
   const score = loadHighScore();
 
-  const testText = setTestText();
+  const difficulty = testStates.settings.difficulty;
+  const time = testStates.settings.time;
   renderText(testText);
   renderHighScore(score);
+
+  console.log(testStates.text.raw);
+  console.log(testStates.text.chars);
+  console.log(testText);
 }
 
 // ===== EVENTS =====
@@ -116,9 +132,11 @@ function handleSettingsClick(e) {
   if (type === "difficulty") {
     setTestText();
     renderText();
+    testStates.settings.difficulty = value;
   } else if (type === "mode") {
     setTime(value);
     renderTime();
+    testStates.settings.mode = value;
   }
 }
 
@@ -164,10 +182,12 @@ function handleInputClick(e) {
       setTestText();
       renderText();
       hideOptionsList(DOMElements.selects[0]);
+      testStates.settings.difficulty = value;
     } else if (type === "mode") {
       setTime(value);
       renderTime();
       hideOptionsList(DOMElements.selects[1]);
+      testStates.settings.mode = value;
     }
   }
 }

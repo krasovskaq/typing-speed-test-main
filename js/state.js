@@ -29,6 +29,7 @@ export const testStates = {
   states: {
     isFirstGame: true,
     isNewScore: false,
+    isInit: true,
   },
 };
 

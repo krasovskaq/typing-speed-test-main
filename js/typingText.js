@@ -6,7 +6,7 @@ export function clearChar(chars, index, status) {
 }
 
 function markChar(chars, index, status) {
-  if (chars[index] === undefined) return finishTest();
+  if (index === testStates.text.chars.length - 1) return finishTest();
   chars[index].classList.add(`test__char--text-${status}`);
 }
 export function handleBackspace(chars) {
@@ -24,10 +24,14 @@ export function handleBackspace(chars) {
     testStates.stats.correct--;
   }
   testStates.states.typed = testStates.stats.correct + testStates.states.wrong;
+  console.log("state: " + testStates.session.currentIndex);
+  console.log("index: " + index);
 }
 
 export function handleChar(chars, key) {
   const index = testStates.session.currentIndex;
+  console.log("state: " + testStates.session.currentIndex);
+  console.log("index: " + index);
   const text = testStates.text.chars;
   if (text[index] === key) {
     markChar(chars, index, "correct");
@@ -55,7 +59,6 @@ export function setInitialCursor() {
 
 export function clearChars() {
   DOMElements.testField.querySelectorAll(".test__char").forEach((children) => {
-    console.log(children);
     children.classList.remove("test__char--current-text");
     children.classList.remove("test__char--text-wrong");
     children.classList.remove("test__char--text-correct");

@@ -53,6 +53,7 @@ export function restartTest() {
   clearChars();
 
   renderTime();
+
   showStartModal();
   toggleBlur();
   toggleRestartPanel();
