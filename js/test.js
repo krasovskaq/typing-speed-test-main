@@ -11,6 +11,7 @@ import {
   renderHighScore,
   disableSettingsButtons,
   enableSettingsButtons,
+  hideOptionsList,
 } from "./dom.js";
 import { countResults } from "./countResults.js";
 import { showResultModal, hideResultModal } from "./resultModal.js";
@@ -18,6 +19,11 @@ import { checkAndSaveHighScore, loadHighScore } from "./localStorage.js";
 import { setInitialCursor, clearChars, scrollToTop } from "./typingText.js";
 export function startTest() {
   testStates.session.isRunning = true;
+
+  // if mobile ?  {
+  hideOptionsList(DOMElements.selects[0]);
+  hideOptionsList(DOMElements.selects[1]);
+  // }
   disableSettingsButtons();
   toggleRestartPanel();
   toggleBlur();

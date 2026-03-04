@@ -4,6 +4,7 @@ export const DOMElements = {
   personalBest: document.querySelector(".personal-best__scores"),
   info: document.querySelector(".info__settings"),
   selects: document.querySelectorAll(".info__settings-select--mobile"),
+
   difficultySelectors: document.querySelectorAll(".info__settings--mobile"),
   difficulty: document.querySelector(".info__settings-difficulty"),
   optionsInputs: document.querySelectorAll(".info__settings-select-label"),
