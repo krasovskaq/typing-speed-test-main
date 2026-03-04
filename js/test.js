@@ -44,6 +44,7 @@ export function finishTest() {
 }
 
 export function restartTest() {
+  testStates.states.isInit = false;
   if (
     !DOMElements.modalComplete.classList.contains("modal-complete--disabled")
   ) {
