@@ -74,9 +74,12 @@ export function autoScroll() {
   if (currentChar === null) return;
 
   let rect = currentChar.getBoundingClientRect();
-
-  if (rect.bottom > DOMElements.testField.clientHeight + 10) {
-    DOMElements.testField.scrollTop = rect.bottom;
+  console.log(
+    "RECT BOTTOM " + rect.bottom + " and " + DOMElements.testField.clientHeight,
+  );
+  console.log(DOMElements.testField.scrollTop);
+  if (rect.bottom > 621) {
+    DOMElements.testField.scrollTop += 200;
   }
 }
 
