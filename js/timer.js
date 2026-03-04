@@ -6,7 +6,7 @@ export function startTimer() {
   testStates.session.startTime = Date.now();
   testStates.session.finishTimer = 0;
   if (testStates.settings.mode === "timed") {
-    testStates.session.timerId = startCountDown(10);
+    testStates.session.timerId = startCountDown(60);
   } else if (testStates.settings.mode === "passage") {
     testStates.session.timerId = startCountUp(0);
   }

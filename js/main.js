@@ -7,11 +7,16 @@ import {
   renderHighScore,
   renderText,
   renderTime,
-  showHighScore,
   showOptionsList,
+  renderSelectButton,
 } from "./dom.js";
 
-import { handleBackspace, handleChar, clearCurrentChar } from "./typingText.js";
+import {
+  handleBackspace,
+  handleChar,
+  clearCurrentChar,
+  autoScroll,
+} from "./typingText.js";
 
 import { startTest, restartTest } from "./test.js";
 
@@ -32,35 +37,61 @@ async function loadText() {
 }
 
 function initializeSettings() {
+  const difficulty = testStates.settings.difficulty;
+  const timeMode = testStates.settings.mode;
   const selectedButton = document.querySelector(
-    `.info__settings-difficulty-button[data-value="easy"]`,
+    `.info__settings-difficulty-button[data-value=${difficulty}]`,
   );
   const selectedMode = document.querySelector(
-    `.info__settings-mode-button[data-value="timed"]`,
+    `.info__settings-mode-button[data-value=${timeMode}]`,
   );
+
   activateButton(selectedButton);
   activateButton(selectedMode);
+  renderSelectButton("difficulty", difficulty);
+  renderSelectButton("mode", timeMode);
 }
 
 export function pickRandomText() {
-  return testStates.text.textByDifficulty[testStates.settings.difficulty][
-    Math.floor(Math.random() * testStates.settings.difficulty.length + 1)
-  ].text;
+  let difficulty =
+    testStates.text.textByDifficulty[testStates.settings.difficulty];
+  let randomIndex = Math.floor(
+    Math.random() * testStates.settings.difficulty.length + 1,
+  );
+  let pickedText = testStates.text.raw;
+
+  while (pickedText === difficulty[randomIndex].text) {
+    randomIndex = Math.floor(
+      Math.random() * testStates.settings.difficulty.length + 1,
+    );
+  }
+  return difficulty[randomIndex].text;
 }
 
-async function initApp() {
+export async function initApp() {
   const text = await loadText();
   testStates.text.textByDifficulty = await loadText();
+  testStates.states.isNewScore = false;
 
   initializeSettings();
   setTime(testStates.settings.mode);
 
+  let testText;
+  if (testStates.states.isInit) {
+    testText = setTestText();
+  } else {
+    testText = testStates.text.chars;
+  }
   const score = loadHighScore();
-  showHighScore(score);
 
-  const testText = setTestText();
+  const difficulty = testStates.settings.difficulty;
+  const time = testStates.settings.time;
   renderText(testText);
-  renderHighScore();
+  renderHighScore(score);
+
+  console.log(testStates.text.raw);
+  console.log(testStates.text.chars);
+  console.log(testText);
 }
 
 // ===== EVENTS =====
@@ -101,9 +132,11 @@ function handleSettingsClick(e) {
   if (type === "difficulty") {
     setTestText();
     renderText();
+    testStates.settings.difficulty = value;
   } else if (type === "mode") {
     setTime(value);
     renderTime();
+    testStates.settings.mode = value;
   }
 }
 
@@ -113,13 +146,10 @@ function handleSettingsChange(e) {
     return;
   }
   let attribute = button.dataset.open;
-  console.log(attribute);
   if (attribute == "false") {
     showOptionsList(button);
-    button.setAttribute("data-open", "true");
   } else {
     hideOptionsList(button);
-    button.setAttribute("data-open", "false");
   }
 
   // let select = e.target;
@@ -147,13 +177,17 @@ function handleInputClick(e) {
     let value = input.getAttribute("value");
 
     setState(type, value);
-
+    renderSelectButton(type, value);
     if (type === "difficulty") {
       setTestText();
       renderText();
+      hideOptionsList(DOMElements.selects[0]);
+      testStates.settings.difficulty = value;
     } else if (type === "mode") {
       setTime(value);
       renderTime();
+      hideOptionsList(DOMElements.selects[1]);
+      testStates.settings.mode = value;
     }
   }
 }
@@ -178,5 +212,6 @@ DOMElements.optionsInputs.forEach((input) =>
   input.addEventListener("click", (e) => handleInputClick(e)),
 );
 
+window.addEventListener("keydown", () => autoScroll());
 window.addEventListener("resize", () => renderHighScore());
 initApp();

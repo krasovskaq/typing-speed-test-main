@@ -1,10 +1,12 @@
 import { testStates } from "./state.js";
 import { DOMElements } from "./dom.js";
+import { finishTest } from "./test.js";
 export function clearChar(chars, index, status) {
   chars[index].classList.remove(`test__char--text-${status}`);
 }
 
 function markChar(chars, index, status) {
+  if (index === testStates.text.chars.length - 1) return finishTest();
   chars[index].classList.add(`test__char--text-${status}`);
 }
 export function handleBackspace(chars) {
@@ -22,10 +24,14 @@ export function handleBackspace(chars) {
     testStates.stats.correct--;
   }
   testStates.states.typed = testStates.stats.correct + testStates.states.wrong;
+  console.log("state: " + testStates.session.currentIndex);
+  console.log("index: " + index);
 }
 
 export function handleChar(chars, key) {
   const index = testStates.session.currentIndex;
+  console.log("state: " + testStates.session.currentIndex);
+  console.log("index: " + index);
   const text = testStates.text.chars;
   if (text[index] === key) {
     markChar(chars, index, "correct");
@@ -39,6 +45,7 @@ export function handleChar(chars, key) {
 }
 
 export function clearCurrentChar(chars, index) {
+  if (chars[index] === undefined) return;
   chars[index].classList.remove("test__char--current-text");
 }
 
@@ -52,10 +59,27 @@ export function setInitialCursor() {
 
 export function clearChars() {
   DOMElements.testField.querySelectorAll(".test__char").forEach((children) => {
-    console.log(children);
     children.classList.remove("test__char--current-text");
     children.classList.remove("test__char--text-wrong");
     children.classList.remove("test__char--text-correct");
     console.log(children);
   });
+}
+
+export function autoScroll() {
+  if (testStates.session.isRunning === false) return;
+  let currentChar = DOMElements.testField.querySelector(
+    ".test__char--current-text",
+  );
+  if (currentChar === null) return;
+
+  let rect = currentChar.getBoundingClientRect();
+
+  if (rect.bottom > DOMElements.testField.clientHeight + 10) {
+    DOMElements.testField.scrollTop = rect.bottom;
+  }
+}
+
+export function scrollToTop() {
+  DOMElements.testField.scrollTop = 0;
 }

@@ -42,9 +42,9 @@ export function deactivateButton(value) {
 export function renderText() {
   return (DOMElements.testField.innerHTML = testStates.text.raw
     .split("")
-    .map((element) => {
+    .map((element, index) => {
       if (!element.includes(","))
-        return `<span class="test__char">${element}</span>`;
+        return `<span class="test__char" id="char-${index}">${element}</span>`;
     })
     .join(""));
 }
@@ -72,11 +72,11 @@ export function renderTimer(time) {
   }
   DOMElements.timer.innerHTML = `Time: <span class="info__statistics-span">${minutes}:${seconds}</span>`;
 }
-export function renderHighScore() {
+export function renderHighScore(score) {
   if (window.innerWidth <= 500) {
-    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Best:</span> ${testStates.states.highScore} WPM`;
+    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Best: </span> ${score ?? 0} WPM`;
   } else {
-    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Personal Best:</span> ${testStates.states.highScore} WPM`;
+    DOMElements.personalBest.innerHTML = `<span class="personal-best__scores-item">Personal Best: </span> ${score ?? 0} WPM`;
   }
 }
 export function clearResults() {
@@ -94,11 +94,8 @@ export function showResults(wpm, accuracy) {
   accuracyDisplay.innerHTML = `Accuracy: <span class="info__statistics-span">${accuracy}</span>`;
 }
 
-export function showHighScore(score) {
-  DOMElements.personalBest.innerText = `Personal best:${score} WPM`;
-}
-
 export function showOptionsList(button) {
+  button.setAttribute("data-open", "true");
   let type = button.dataset.type;
   if (type === "difficulty") {
     DOMElements.options[0].classList.remove(
@@ -114,6 +111,7 @@ export function showOptionsList(button) {
 }
 
 export function hideOptionsList(button) {
+  button.setAttribute("data-open", "false");
   let type = button.dataset.type;
   if (type === "difficulty") {
     DOMElements.options[0].classList.add(
@@ -134,4 +132,40 @@ export function toggleBlur() {
 
 export function toggleRestartPanel() {
   DOMElements.restartPanel.classList.toggle("test__restart-panel--disabled");
+}
+
+export function renderSelectButton(type, value) {
+  if (type === "difficulty") {
+    DOMElements.selects[0].innerHTML = `
+    <p class="info__settings-difficulty-selected">${value.slice(0, 1).toUpperCase() + value.slice(1)}</p>
+    <img class="info__settings-difficulty-arrow" src="assets/images/icon-down-arrow.svg" alt="down-arrow-icon">
+     `;
+  } else {
+    DOMElements.selects[1].innerHTML = `
+    <p class="info__settings-time-selected">${value.slice(0, 1).toUpperCase() + value.slice(1)}</p>
+    <img class="info__settings-time-arrow" src="assets/images/icon-down-arrow.svg" alt="down-arrow-icon">
+     `;
+  }
+}
+
+export function disableSettingsButtons() {
+  DOMElements.selects[0].setAttribute("disabled", true);
+  DOMElements.selects[1].setAttribute("disabled", true);
+  DOMElements.mode
+    .querySelectorAll("button")
+    .forEach((button) => button.setAttribute("disabled", true));
+  DOMElements.difficulty
+    .querySelectorAll("button")
+    .forEach((button) => button.setAttribute("disabled", true));
+}
+
+export function enableSettingsButtons() {
+  DOMElements.selects[0].removeAttribute("disabled");
+  DOMElements.selects[1].removeAttribute("disabled");
+  DOMElements.mode
+    .querySelectorAll("button")
+    .forEach((button) => button.removeAttribute("disabled"));
+  DOMElements.difficulty
+    .querySelectorAll("button")
+    .forEach((button) => button.removeAttribute("disabled"));
 }

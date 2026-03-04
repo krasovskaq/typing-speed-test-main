@@ -48,6 +48,7 @@
               class="info__settings-select--mobile"
               data-open="false"
               data-type="difficulty"
+              type="button"
             >
               <p class="info__settings-difficulty-selected">Easy</p>
               <img
@@ -59,45 +60,49 @@
             <div
               class="info__settings-select-options info__settings-select-options--disabled"
             >
-              <div class="info__settings-select-option">
-                <input
-                  name="difficulty"
-                  type="radio"
-                  id="easy"
-                  class="info__settings-select-input"
-                  value="easy"
-                  checked
-                />
-                <label for="easy" class="info__settings-select-label"
-                  >Easy</label
-                >
-              </div>
+              <form>
+                <ul>
+                  <li class="info__settings-select-option">
+                    <input
+                      name="difficulty"
+                      type="radio"
+                      id="easy"
+                      class="info__settings-select-input"
+                      value="easy"
+                      checked
+                    />
+                    <label for="easy" class="info__settings-select-label"
+                      >Easy</label
+                    >
+                  </li>
 
-              <div class="info__settings-select-option">
-                <input
-                  name="difficulty"
-                  type="radio"
-                  id="medium"
-                  class="info__settings-select-input"
-                  value="medium"
-                />
-                <label for="medium" class="info__settings-select-label"
-                  >Medium</label
-                >
-              </div>
+                  <li class="info__settings-select-option">
+                    <input
+                      name="difficulty"
+                      type="radio"
+                      id="medium"
+                      class="info__settings-select-input"
+                      value="medium"
+                    />
+                    <label for="medium" class="info__settings-select-label"
+                      >Medium</label
+                    >
+                  </li>
 
-              <div class="info__settings-select-option">
-                <input
-                  name="difficulty"
-                  type="radio"
-                  id="hard"
-                  class="info__settings-select-input"
-                  value="hard"
-                />
-                <label for="hard" class="info__settings-select-label"
-                  >Hard</label
-                >
-              </div>
+                  <li class="info__settings-select-option">
+                    <input
+                      name="difficulty"
+                      type="radio"
+                      id="hard"
+                      class="info__settings-select-input"
+                      value="hard"
+                    />
+                    <label for="hard" class="info__settings-select-label"
+                      >Hard</label
+                    >
+                  </li>
+                </ul>
+              </form>
             </div>
           </div>
           <div class="info__settings-time-select">
@@ -105,6 +110,7 @@
               class="info__settings-select--mobile"
               data-open="false"
               data-type="time"
+              type="button"
             >
               <p class="info__settings-time-selected">Timed(60s)</p>
               <img
@@ -117,31 +123,36 @@
             <div
               class="info__settings-select-options info__settings-select-options--disabled"
             >
-              <div class="info__settings-select-option">
-                <input
-                  name="mode"
-                  id="timed"
-                  type="radio"
-                  class="info__settings-select-input"
-                  value="timed"
-                  checked
-                />
-                <label for="timed" class="info__settings-select-label"
-                  >Timed (60s)</label
-                >
-              </div>
-              <div class="info__settings-select-option">
-                <input
-                  name="mode"
-                  id="passage"
-                  type="radio"
-                  class="info__settings-select-input"
-                  value="passage"
-                />
-                <label for="passage" class="info__settings-select-label"
-                  >Passage (60s)</label
-                >
-              </div>
+              <form>
+                <ul>
+                  <li class="info__settings-select-option">
+                    <input
+                      name="mode"
+                      id="timed"
+                      type="radio"
+                      class="info__settings-select-input"
+                      value="timed"
+                      checked
+                    />
+                    <label for="timed" class="info__settings-select-label"
+                      >Timed (60s)</label
+                    >
+                  </li>
+
+                  <li class="info__settings-select-option">
+                    <input
+                      name="mode"
+                      id="passage"
+                      type="radio"
+                      class="info__settings-select-input"
+                      value="passage"
+                    />
+                    <label for="passage" class="info__settings-select-label"
+                      >Passage (60s)</label
+                    >
+                  </li>
+                </ul>
+              </form>
             </div>
           </div>
         </div>
