@@ -14,7 +14,7 @@
 
   /* NEUTRAL */
 
-  --neutral-900: hsl(0, 0%, 7%);
+  --neutral-900: hsl(0, 0%, 10%);
   --neutral-800: hsl(0, 0%, 15%);
   --neutral-500: hsl(240, 3%, 46%);
   --neutral-400: hsl(240, 1%, 59%);
@@ -558,7 +558,7 @@ body {
   color: var(--yellow-400);
 }
 
-@media (min-width: 500px) {
+@media (min-width: 1200px) {
 
   body {
     padding: 1rem 5rem;
@@ -638,5 +638,44 @@ body {
 
   .test__field {
     font-size: 3rem;
+  }
+
+  .test__restart-panel-button {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+
+  }
+
+  .modal-complete--normal {
+    background-position: 5% 10%, 95% 38%;
+    background-size: 25px, 60px;
+  }
+
+  .modal-complete__logo-icon {
+    box-shadow: 0px 0px 1px 15px var(--green-500-05),
+      0px 0px 1px 30px var(--green-500-03);
+  }
+
+  .modal-complete__title {
+    font-size: 2.2rem;
+    margin-top: 1rem;
+  }
+
+  .modal-complete__paragraph {
+    margin-bottom: 3rem;
+  }
+
+  .modal-complete__test-result {
+    flex-direction: row;
+    justify-content: center;
+
+  }
+
+  .modal-complete__test-result-item {
+    min-width: 180px;
+  }
+
+  .modal-complete__button {
+    margin-top: 4rem;
   }
 }
