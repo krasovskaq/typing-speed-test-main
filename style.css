@@ -651,6 +651,11 @@ body {
     background-size: 25px, 60px;
   }
 
+  .modal-complete--new-score {
+    background-size: 100%;
+
+  }
+
   .modal-complete__logo-icon {
     box-shadow: 0px 0px 1px 15px var(--green-500-05),
       0px 0px 1px 30px var(--green-500-03);
