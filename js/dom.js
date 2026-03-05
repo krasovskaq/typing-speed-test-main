@@ -4,7 +4,6 @@ export const DOMElements = {
   personalBest: document.querySelector(".personal-best__scores"),
   info: document.querySelector(".info__settings"),
   selects: document.querySelectorAll(".info__settings-select--mobile"),
-
   difficultySelectors: document.querySelectorAll(".info__settings--mobile"),
   difficulty: document.querySelector(".info__settings-difficulty"),
   optionsInputs: document.querySelectorAll(".info__settings-select-label"),
@@ -71,7 +70,7 @@ export function renderTimer(time) {
     minutes = Math.floor(time / 60);
     seconds = (time % 60).toString().padStart(2, "0");
   }
-  DOMElements.timer.innerHTML = `Time: <span class="info__statistics-span">${minutes}:${seconds}</span>`;
+  DOMElements.timer.innerHTML = `Time: <span class="info__statistics-span text-yellow">${minutes}:${seconds}</span>`;
 }
 export function renderHighScore(score) {
   if (window.innerWidth <= 500) {
@@ -92,7 +91,7 @@ export function showResults(wpm, accuracy) {
   const accuracyDisplay = document.querySelector(".info__statistics-accuracy");
 
   wpmDisplay.innerHTML = `WPM:  <span class="info__statistics-span">${wpm}</span>`;
-  accuracyDisplay.innerHTML = `Accuracy: <span class="info__statistics-span">${accuracy}</span>`;
+  accuracyDisplay.innerHTML = `Accuracy: <span class="info__statistics-span text-red">${accuracy}%</span>`;
 }
 
 export function showOptionsList(button) {

@@ -41,6 +41,8 @@ export function finishTest() {
   let score = loadHighScore();
   console.log(wpm, accuracy);
   renderHighScore(score);
+  paintAccuracy();
+  paintTimer();
 }
 
 export function restartTest() {

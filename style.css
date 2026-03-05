@@ -56,7 +56,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-
 }
 
 body {
@@ -555,6 +554,10 @@ body {
   color: var(--green-500);
 }
 
+.text-yellow {
+  color: var(--yellow-400);
+}
+
 @media (min-width: 500px) {
 
   body {
@@ -564,7 +567,11 @@ body {
   .header__logo-icon {
     background-image: url('assets/images/logo-large.svg');
     width: 250px;
-    height: 100px;
+    height: 60px;
+  }
+
+  .header__container {
+    margin-bottom: 3rem;
   }
 
   .info {
@@ -594,7 +601,7 @@ body {
   [class^='info__statistics-']:not(.info__statistics-span) {
     flex-direction: row;
     gap: 10px;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
   }
 
   .info__settings-difficulty {
