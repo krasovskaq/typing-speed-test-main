@@ -2,17 +2,11 @@ import { testStates } from "./state.js";
 import { showResults } from "./dom.js";
 export function countResults() {
   let timeMode = testStates.settings.mode;
-  console.log(timeMode);
-  let timeInMinutes;
-  if (timeMode === "timed") {
-    timeInMinutes = 1;
-  } else {
-    const currentTime = testStates.session.isRunning
-      ? Date.now()
-      : testStates.session.endTime;
-    const elapsedTime = currentTime - testStates.session.startTime;
-    timeInMinutes = elapsedTime / 60000;
-  }
+  const currentTime = testStates.session.isRunning
+    ? Date.now()
+    : testStates.session.endTime;
+  const elapsedTime = currentTime - testStates.session.startTime;
+  let timeInMinutes = elapsedTime / 60000;
 
   const correct = testStates.stats.correct;
   const typed = testStates.stats.typed;
